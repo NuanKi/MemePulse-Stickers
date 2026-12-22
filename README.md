@@ -1,80 +1,80 @@
+<div align="center">
+
+<img src="docs/images/memepulse.png" width="112" height="112" alt="MemePulse">
+
 # MemePulse
 
-MemePulse es una aplicación Android para explorar, previsualizar e importar paquetes de stickers animados con sonido a WhatsApp y WhatsApp Business. Este repositorio contiene el código fuente de la aplicación y su catálogo público de stickers.
+**Stickers que cobran vida, con animación y sonido.**
+
+**Español** · [English](readme/README.en.md) · [Português (Brasil)](readme/README.pt-BR.md) · [Français](readme/README.fr.md) · [Deutsch](readme/README.de.md) · [Italiano](readme/README.it.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md) · [简体中文](readme/README.zh-CN.md) · [繁體中文](readme/README.zh-TW.md) · [Русский](readme/README.ru.md) · [Українська](readme/README.uk.md) · [Türkçe](readme/README.tr.md) · [العربية](readme/README.ar.md)
+
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-6.0-8B5CC6)](CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
+
+[Características](#características) · [Instalación](#instalación) · [Crear paquetes](docs/guide/packs.md) · [Privacidad](PRIVACY.md) · [Documentación](#documentación)
+
+</div>
+
+MemePulse es una aplicación Android nativa para explorar, previsualizar e importar stickers animados con audio a WhatsApp y WhatsApp Business. El catálogo público vive en GitHub y se actualiza sin que tengas que reinstalar la aplicación.
 
 ## Características
 
-- Catálogo dinámico: agrega stickers desde GitHub sin recompilar ni reinstalar la aplicación.
-- Paquetes de stickers animados con sonido opcional, sin bordes blancos.
-- Previsualización de animaciones y audio.
-- Gestión de paquetes mediante el diálogo nativo de WhatsApp.
-- Interfaz inspirada en Adwaita, con temas claro, oscuro y del sistema, color de acento y opciones de accesibilidad.
-- Sincronización automática o manual y copia local para uso sin conexión.
+| | |
+| --- | --- |
+| **Animación y sonido** · Previsualiza cada sticker y su audio antes de añadirlo. | **Catálogo dinámico** · Recibe stickers nuevos sin actualizar el APK. |
+| **Gestión de paquetes** · Añade o administra paquetes con el diálogo nativo de WhatsApp. | **Modo sin conexión** · Conserva la última revisión completa en tu dispositivo. |
+| **Personalización** · Interfaz inspirada en Adwaita, temas claro/oscuro/sistema y ocho colores de acento. | **Accesibilidad** · Controles de audio, movimiento y sincronización automática. |
+| **Temporales automáticos** · Los provisionales se ocultan a medida que un paquete alcanza tres stickers definitivos. | **Privacidad** · Sin cuentas, publicidad ni analítica propia. |
 
-**Aplicación actual:** MemePulse 5.0 · Android 8.0 (API 26) o superior.
+## Instalación
+
+- Android 8.0 (API 26) o superior.
+- WhatsApp o WhatsApp Business actualizados para importar paquetes; la reproducción de sonido dentro de WhatsApp depende de la compatibilidad de su versión.
+- Consulta la sección [Releases](https://github.com/NuanKi/MemePulse-Stickers/releases) para publicaciones firmadas cuando estén disponibles. También puedes compilar el código siguiendo la [guía de desarrollo](app/README.md). Los artefactos sin firma de GitHub Actions no son APK instalables.
+
+> **Migración a 6.0:** MemePulse utiliza ahora el identificador `io.github.nuanki.memepulse`. Android instala esta versión como una aplicación independiente de 5.0. Configura tus preferencias e importa los paquetes de nuevo; después puedes retirar la instalación anterior. No se trasladan automáticamente los ajustes ni los paquetes importados.
+
+## Catálogo
+
+| Carpeta | Contenido |
+| --- | --- |
+| [Dragon Ball Z · Vol. 1](packs/dragon-ball-z-vol-1/) | Memes de Dragon Ball Z. |
+| [Dragon Ball Z · Vol. 2](packs/dragon-ball-z-vol-2/) | Segunda colección. |
+| [Dragon Ball Z · Vol. 3](packs/dragon-ball-z-vol-3/) | Tercera colección. |
+| [Memes variados · Vol. 1](packs/memes-variados-vol-1/) | Memes de distintas temáticas. |
+
+Cada carpeta de `packs/` contiene su configuración, icono, imágenes animadas y audios. Los cambios en `main` se detectan automáticamente; solo los archivos nuevos o modificados se descargan. Para contribuir, consulta **[la guía completa de creación y mantenimiento de paquetes](docs/guide/packs.md)**, con un ejemplo de `pack.json`, requisitos, temporales, validación y publicación.
 
 ## Privacidad
 
-MemePulse no requiere cuentas ni incorpora publicidad, analítica o seguimiento propio. La conexión a internet se utiliza para descargar el catálogo público alojado en GitHub. Las preferencias y los archivos de los stickers se guardan localmente en el dispositivo.
+MemePulse no solicita cuentas ni incorpora publicidad, analítica o seguimiento propio. Las preferencias y el catálogo se guardan en el dispositivo. La sincronización utiliza HTTPS y el repositorio público de GitHub.
 
-Consulta la [política de privacidad completa](PRIVACY.md) para conocer los datos utilizados, los permisos, la integración con WhatsApp y las opciones para controlar y eliminar los datos.
+[Leer la política de privacidad completa](PRIVACY.md).
 
-## Estructura del repositorio
+## Documentación
 
-| Ruta | Contenido |
+| Documento | Contenido |
 | --- | --- |
-| [`app/`](app/) | Código fuente Android, recursos, pruebas y scripts de compilación. |
-| [`packs/`](packs/) | Catálogo de paquetes y archivos multimedia. |
-| [`.github/workflows/`](.github/workflows/) | Automatización de pruebas, compilación y preparación de publicaciones. |
-| [`PRIVACY.md`](PRIVACY.md) | Política de privacidad. |
+| [Guía de paquetes](docs/guide/packs.md) | Crear, editar o retirar stickers; preparar los archivos y gestionar temporales. |
+| [Código Android y compilación](app/README.md) | Requisitos, construcción, pruebas y firma. |
+| [Política de privacidad](PRIVACY.md) | Datos, permisos e integración con GitHub y WhatsApp. |
+| [Registro de cambios](CHANGELOG.md) | Cambios por versión y migración. |
+| [Contribuir](CONTRIBUTING.md) | Cómo proponer cambios y enviar incidencias. |
+| [GitHub Actions](https://github.com/NuanKi/MemePulse-Stickers/actions) | Resultados de las compilaciones y pruebas automatizadas. |
 
-## Actualizar el catálogo
+## Compilar desde el código fuente
 
-La aplicación sincroniza desde la rama `main`, descarga los recursos de una misma revisión, verifica su integridad y conserva una copia local. No es necesario recompilar el APK al agregar o sustituir stickers.
+Necesitas JDK 17 o 21, Python 3, Android SDK Platform 35 y Build Tools 35.0.0. Configura `ANDROID_HOME` o `ANDROID_SDK_ROOT` y ejecuta:
 
-Cada carpeta de `packs/` representa un paquete y contiene:
+```bash
+git clone https://github.com/NuanKi/MemePulse-Stickers.git
+cd MemePulse-Stickers
+bash app/build.sh --unsigned
+```
 
-- `pack.json`: nombre, identificador estable, orden, icono, emojis opcionales y lista de temporales (del más viejo al más nuevo).
-- `tray.png`: icono PNG de 96×96, máximo 50 KB.
-- `meme_01.webp`, `meme_01.opus`: sticker animado y sonido opcional. El nombre base de ambos archivos debe coincidir.
+El script genera una copia de respaldo del catálogo, ejecuta las pruebas y construye el APK sin firma. La [guía de compilación y firma](app/README.md) explica cómo crear versiones instalables. La clave privada de firma no pertenece al repositorio.
 
-Para agregar un meme, sube el WebP y, si tiene sonido, el Opus con el siguiente número disponible en un mismo commit; por ejemplo, `meme_06.webp` y `meme_06.opus`. El catálogo detecta los nuevos stickers automáticamente. Se muestran en orden alfabético: usa números con ceros a la izquierda. Opcionalmente, agrega emojis por nombre base en `pack.json`; de lo contrario, se asigna 😂.
+## Contribuciones
 
-### Stickers temporales
+¿Encontraste un error o quieres proponer un paquete? Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y las [incidencias de GitHub](https://github.com/NuanKi/MemePulse-Stickers/issues). Los archivos multimedia de terceros siguen sujetos a los derechos de sus respectivos titulares.
 
-WhatsApp requiere al menos tres stickers por paquete. Para permitir paquetes con menos de tres stickers definitivos, MemePulse utiliza los temporales más recientes necesarios:
-
-| Stickers definitivos | Temporales activos |
-| ---: | ---: |
-| 0 | 3 |
-| 1 | 2 |
-| 2 | 1 |
-| 3 o más | 0 |
-
-Los valores de la tabla se aplican cuando hay suficientes temporales disponibles. La lista `temporary` de `pack.json` se ordena del más viejo al más nuevo. Los temporales dejan de aparecer a medida que se agregan stickers definitivos, pero sus archivos se conservan en el repositorio como respaldo. El máximo es de 30 stickers activos por paquete.
-
-### Crear un paquete
-
-Crea una carpeta de nombre corto (letras, números y guiones) con un `pack.json` que incluya `schema: 1`, un `identifier` único y estable, `name`, `publisher`, `order`, `tray_image_file: "tray.png"` y `temporary: []`. Agrega el icono y los stickers. No reutilices identificadores de paquetes anteriores.
-
-### Formatos
-
-| Archivo | Requisitos |
-| --- | --- |
-| Sticker animado | WebP, 512×512, máximo 500 KB, hasta 10 segundos, sin bordes blancos. |
-| Audio (opcional) | Opus, máximo 256 KB, hasta 10 segundos. |
-| Icono de paquete | PNG, 96×96, máximo 50 KB. |
-
-La app mantiene la revisión anterior si no puede sincronizar una revisión completa. Después de sincronizar, usa el diálogo nativo para administrar o actualizar los paquetes instalados si WhatsApp todavía muestra contenido anterior.
-
-## Compilar la aplicación
-
-Consulta la [guía de compilación y firma](app/README.md) para los requisitos, comandos, pruebas y configuración de publicaciones.
-
-La copia de respaldo del catálogo se genera desde `packs/` durante la compilación, sin duplicar los archivos multimedia en Git. [GitHub Actions](https://github.com/NuanKi/MemePulse-Stickers/actions) valida los cambios de la aplicación y genera un APK sin firma. Los cambios únicamente en `packs/` no requieren una nueva compilación.
-
-La publicación automática de versiones instalables mediante etiquetas requiere configurar los secretos de firma correspondientes. La clave original se mantiene fuera de Git.
-
-## Contenido y contribuciones
-
-Los archivos multimedia del catálogo proceden de clips compartidos por el usuario. No se concede una licencia sobre el material de terceros. Para informar de errores, solicitar cambios o comunicar problemas relacionados con el contenido o la privacidad, utiliza las [incidencias del repositorio](https://github.com/NuanKi/MemePulse-Stickers/issues).
+Las lenguas de este README son traducciones de la documentación; la interfaz actual de la aplicación está en español.

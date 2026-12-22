@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 import java.util.*;
 public class CatalogRulesTest {
     static void check(boolean yes){if(!yes)throw new AssertionError();}

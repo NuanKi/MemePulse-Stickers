@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;

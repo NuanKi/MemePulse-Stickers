@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -43,10 +43,10 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import static local.dbzmemes.pack2.PackState.Status;
-import static local.dbzmemes.pack2.LayoutMetrics.*;
-import static local.dbzmemes.pack2.WhatsAppBridge.NORMAL;
-import static local.dbzmemes.pack2.WhatsAppBridge.BUSINESS;
+import static io.github.nuanki.memepulse.PackState.Status;
+import static io.github.nuanki.memepulse.LayoutMetrics.*;
+import static io.github.nuanki.memepulse.WhatsAppBridge.NORMAL;
+import static io.github.nuanki.memepulse.WhatsAppBridge.BUSINESS;
 
 /** Adwaita-inspired, native Android UI; native UI, offline-first catalogue with background HTTPS synchronization. */
 public final class MainActivity extends Activity {
@@ -173,8 +173,9 @@ public final class MainActivity extends Activity {
         return "Última sincronización: "+android.text.format.DateFormat.getDateFormat(this).format(new java.util.Date(time))+" "+android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(time));
     }
     private void refreshAll(){syncCatalogue(true);refresh();}
-    private void openRepository(){
-        try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(GitHubCatalog.LINK)));}
+    private void openRepository(){openLink(GitHubCatalog.LINK);}
+    private void openLink(String url){
+        try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}
         catch(RuntimeException ignored){Toast.makeText(this,"No se pudo abrir GitHub",Toast.LENGTH_SHORT).show();}
     }
     private void refresh(){
@@ -405,7 +406,9 @@ public final class MainActivity extends Activity {
         gap(body,XL);body.addView(text("Información",17,ink,true));gap(body,SM);
         LinearLayout info=col();card(body,info);
         info.addView(settingsRow("Ayuda","Cómo añadir, gestionar y reproducir stickers",this::help));gap(info,6);divider(info);gap(info,6);
-        info.addView(settingsRow("Acerca de MemePulse","Versión 5.0",this::about));gap(info,6);divider(info);gap(info,6);
+        info.addView(settingsRow("Crear paquetes","Guía para contribuir al catálogo",()->openLink(GitHubCatalog.GUIDE)));gap(info,6);divider(info);gap(info,6);
+        info.addView(settingsRow("Privacidad","Datos y permisos de MemePulse",()->openLink(GitHubCatalog.PRIVACY)));gap(info,6);divider(info);gap(info,6);
+        info.addView(settingsRow("Acerca de MemePulse","Versión 6.0",this::about));gap(info,6);divider(info);gap(info,6);
         info.addView(settingsRow("Restablecer ajustes","Vuelve a los valores predeterminados",this::resetSettings));
         gap(body,12);
     }
@@ -459,7 +462,7 @@ public final class MainActivity extends Activity {
             }));
     }
     private void about(){
-        showAlert(new AlertDialog.Builder(this).setTitle("MemePulse 5.0")
+        showAlert(new AlertDialog.Builder(this).setTitle("MemePulse 6.0")
             .setMessage("Paquetes de stickers animados con audio.\n\nDiseño inspirado en Adwaita de GNOME. MemePulse sincroniza el catálogo público de GitHub y conserva los stickers en el dispositivo para usar sin conexión. Tus preferencias se guardan localmente.")
             .setPositiveButton("Cerrar",null));
     }

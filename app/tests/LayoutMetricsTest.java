@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 public class LayoutMetricsTest {
     static void check(boolean ok){if(!ok)throw new AssertionError();}
     public static void main(String[] args){

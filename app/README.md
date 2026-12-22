@@ -15,7 +15,7 @@ El script prepara una instantánea de los paquetes actuales en `app/build/assets
 
 ## Firma y publicación
 
-La clave original de MemePulse **no forma parte de este repositorio**. Para actualizar sobre una instalación anterior, hay que firmar con esa misma clave. No generes una nueva para el mismo identificador Android.
+La clave original de MemePulse **no forma parte de este repositorio**. La versión 6.0 usa el nuevo identificador `io.github.nuanki.memepulse` y conserva la firma original; se instala independientemente de la versión 5.0 (`local.dbzmemes.pack2`). Para actualizar instalaciones de 6.0 o posteriores con el mismo ID, utiliza siempre esa misma clave.
 
 Define fuera de Git las variables `MEMEPULSE_KEYSTORE` (ruta absoluta), `MEMEPULSE_STOREPASS`, `MEMEPULSE_KEYPASS` y, si es necesario, `MEMEPULSE_KEY_ALIAS`. Ejecuta:
 
@@ -33,4 +33,4 @@ En cada release cambia `android:versionCode` de forma ascendente y actualiza `an
 
 La copia incluida en cada compilación es un respaldo sin conexión y la primera sincronización utiliza sus archivos si coinciden con GitHub. Las sincronizaciones posteriores descargan solo blobs nuevos, verifican la integridad, conservan el último catálogo completo y actualizan la versión de cada paquete cuando cambian sus recursos. El proveedor de WhatsApp no usa red. Los stickers temporales quedan en GitHub y se ocultan al llegar al mínimo de stickers definitivos.
 
-Para añadir nuevos memes, basta con actualizar `../packs/` (no tocar esta carpeta).
+Para añadir nuevos memes, basta con actualizar `../packs/` (no tocar esta carpeta). Consulta la [guía para crear paquetes](../docs/guide/packs.md) ([English](../docs/guide/packs.en.md)).

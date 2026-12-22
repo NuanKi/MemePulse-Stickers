@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 
 /** Central palette shared by both themes. All text/accent pairs meet AA contrast. */
 final class Appearance {

@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 
 import android.content.Context;
 import android.content.Intent;
@@ -8,7 +8,7 @@ import android.net.Uri;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static local.dbzmemes.pack2.PackState.Status;
+import static io.github.nuanki.memepulse.PackState.Status;
 
 final class WhatsAppBridge {
     static final String NORMAL="com.whatsapp";

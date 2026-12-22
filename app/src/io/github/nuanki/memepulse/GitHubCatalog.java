@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 
 import java.io.*;
 import java.net.*;
@@ -11,6 +11,8 @@ import org.json.*;
 final class GitHubCatalog {
     static final String REPO="NuanKi/MemePulse-Stickers";
     static final String LINK="https://github.com/"+REPO;
+    static final String GUIDE=LINK+"/blob/main/docs/guide/packs.md";
+    static final String PRIVACY=LINK+"/blob/main/PRIVACY.md";
     private static final String API="https://api.github.com/repos/"+REPO;
     private static final String RAW="https://raw.githubusercontent.com/"+REPO+"/";
     private static final int META_MAX=16*1024, TREE_MAX=2*1024*1024;
@@ -94,7 +96,7 @@ final class GitHubCatalog {
     private static byte[] bytes(String url,int max)throws IOException{
         HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
         c.setConnectTimeout(12000);c.setReadTimeout(20000);c.setInstanceFollowRedirects(false);
-        c.setRequestProperty("User-Agent","MemePulse/5.0");c.setRequestProperty("Cache-Control","no-cache");
+        c.setRequestProperty("User-Agent","MemePulse/6.0");c.setRequestProperty("Cache-Control","no-cache");
         if(url.startsWith(API))c.setRequestProperty("Accept","application/vnd.github+json");
         try{
             if(c.getResponseCode()!=200)throw new IOException("GitHub HTTP "+c.getResponseCode());

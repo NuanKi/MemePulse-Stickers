@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 
 /** Consistent dp-based geometry for compact phones, split screens and tablets. */
 final class LayoutMetrics {

@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 
 /** Pure state rules. UNKNOWN is not interpreted as NOT_ADDED. */
 final class PackState {

@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="local.dbzmemes.pack2" android:versionCode="11" android:versionName="5.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.nuanki.memepulse" android:versionCode="12" android:versionName="6.0">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <queries>
@@ -7,8 +7,8 @@
     <provider android:authorities="com.whatsapp.provider.sticker_whitelist_check"/>
     <provider android:authorities="com.whatsapp.w4b.provider.sticker_whitelist_check"/>
   </queries>
-  <application android:label="MemePulse" android:icon="@mipmap/pack_icon" android:theme="@style/MemePulseTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+  <application android:label="MemePulse" android:icon="@mipmap/pack_icon" android:roundIcon="@mipmap/pack_icon" android:theme="@style/MemePulseTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
     <activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
-    <provider android:name=".PackProvider" android:authorities="local.dbzmemes.pack2.stickercontentprovider" android:enabled="true" android:exported="true" android:readPermission="com.whatsapp.sticker.READ"/>
+    <provider android:name=".PackProvider" android:authorities="io.github.nuanki.memepulse.stickercontentprovider" android:enabled="true" android:exported="true" android:readPermission="com.whatsapp.sticker.READ"/>
   </application>
 </manifest>

@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 
 import java.util.*;
 /** Deterministic catalogue rules, deliberately independent of Android and network. */

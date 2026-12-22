@@ -19,13 +19,13 @@ compile() {
     javac --release 8 -encoding UTF-8 "$@"
   fi
 }
-PKG=src/local/dbzmemes/pack2
+PKG=src/io/github/nuanki/memepulse
 mapfile -t tests < <(find tests -name '*.java' | sort)
 compile -d build/test-classes "$PKG"/{PackState,Appearance,LayoutMetrics,CatalogRules,MediaChecks}.java "${tests[@]}"
 for t in PackStateTest AppearanceTest LayoutMetricsTest CatalogRulesTest; do
-  java -cp build/test-classes local.dbzmemes.pack2."$t"
+  java -cp build/test-classes io.github.nuanki.memepulse."$t"
 done
-java -cp build/test-classes local.dbzmemes.pack2.MediaChecksTest build/assets
+java -cp build/test-classes io.github.nuanki.memepulse.MediaChecksTest build/assets
 mapfile -t sources < <(find src -name '*.java' | sort)
 compile -classpath "$JAR" -d build/classes "${sources[@]}"
 mapfile -t classes < <(find build/classes -name '*.class' | sort)

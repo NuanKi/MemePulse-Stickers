@@ -1,6 +1,6 @@
-package local.dbzmemes.pack2;
-import static local.dbzmemes.pack2.PackState.Status.*;
-import static local.dbzmemes.pack2.PackState.Action.*;
+package io.github.nuanki.memepulse;
+import static io.github.nuanki.memepulse.PackState.Status.*;
+import static io.github.nuanki.memepulse.PackState.Action.*;
 
 public class PackStateTest {
     static void check(boolean ok){if(!ok)throw new AssertionError();}

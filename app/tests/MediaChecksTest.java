@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 import java.nio.file.*;
 public class MediaChecksTest {
     public static void main(String[] args)throws Exception{

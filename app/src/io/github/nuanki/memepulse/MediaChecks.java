@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 import java.io.IOException;
 /** Basic structure and WhatsApp limits; no decoder required for these checks. */
 final class MediaChecks {

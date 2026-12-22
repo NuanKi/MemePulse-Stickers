@@ -1,4 +1,4 @@
-package local.dbzmemes.pack2;
+package io.github.nuanki.memepulse;
 import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.res.AssetFileDescriptor;
@@ -16,7 +16,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public final class PackProvider extends ContentProvider {
-    static final String AUTHORITY="local.dbzmemes.pack2.stickercontentprovider";
+    static final String AUTHORITY="io.github.nuanki.memepulse.stickercontentprovider";
     private static final String[] META={"sticker_pack_identifier","sticker_pack_name","sticker_pack_publisher","sticker_pack_icon","android_play_store_link","ios_app_download_link","sticker_pack_publisher_email","sticker_pack_publisher_website","sticker_pack_privacy_policy_website","sticker_pack_license_agreement_website","image_data_version","whatsapp_will_not_cache_stickers","animated_sticker_pack"};
     private static final String[] STICKERS={"sticker_file_name","sticker_emoji","sticker_accessibility_text","sticker_sound_file_name"};
     static final class Sticker {
@@ -50,7 +50,7 @@ public final class PackProvider extends ContentProvider {
         List<String> p=u.getPathSegments(); MatrixCursor c;CatalogStore.Snapshot snap=store.snapshot();
         if(p.size()>=1 && p.get(0).equals("metadata") && p.size()<=2){
             c=new MatrixCursor(META);
-            for(Pack pk:snap.packs)if(pk.ready()&&(p.size()==1||pk.id.equals(p.get(1))))c.addRow(new Object[]{pk.id,pk.name,pk.publisher,pk.tray,"","","","","","",pk.version,0,1});
+            for(Pack pk:snap.packs)if(pk.ready()&&(p.size()==1||pk.id.equals(p.get(1))))c.addRow(new Object[]{pk.id,pk.name,pk.publisher,pk.tray,"","","",GitHubCatalog.LINK,GitHubCatalog.PRIVACY,"",pk.version,0,1});
         }else if(p.size()==2 && p.get(0).equals("stickers")){
             c=new MatrixCursor(STICKERS);Pack pk=find(snap,p.get(1));if(pk!=null&&pk.ready())for(Sticker s:pk.stickers)c.addRow(new Object[]{s.image,s.emoji,s.accessibility.isEmpty()?null:s.accessibility,s.sound.isEmpty()?null:s.sound});
         }else throw new IllegalArgumentException("URI no válida");
