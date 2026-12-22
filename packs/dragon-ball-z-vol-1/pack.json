@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "identifier": "2",
+  "name": "Dragon Ball Z · Vol. 1",
+  "publisher": "MemePulse",
+  "order": 1,
+  "tray_image_file": "tray.png",
+  "temporary": [],
+  "emojis": {
+    "meme_01": [
+      "😂",
+      "🐉"
+    ],
+    "meme_02": [
+      "😂",
+      "🐉"
+    ],
+    "meme_03": [
+      "😂",
+      "🐉"
+    ],
+    "meme_04": [
+      "😂",
+      "🐉"
+    ],
+    "meme_05": [
+      "😂",
+      "🐉"
+    ],
+    "meme_06": [
+      "😂",
+      "🐉"
+    ],
+    "meme_07": [
+      "😂",
+      "🐉"
+    ],
+    "meme_08": [
+      "😂",
+      "🐉"
+    ],
+    "meme_09": [
+      "😂",
+      "🐉"
+    ],
+    "meme_10": [
+      "😂",
+      "🐉"
+    ]
+  },
+  "legacy_version": "1",
+  "legacy_fingerprint": "9d799c1c6b999a340d9d7c412864e1a50ded691b4707a62dec51cc730e0d4e78"
+}

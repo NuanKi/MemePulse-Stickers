@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "identifier": "4",
+  "name": "Memes variados · Vol. 1",
+  "publisher": "MemePulse",
+  "order": 4,
+  "tray_image_file": "tray.png",
+  "temporary": [
+    "meme_02",
+    "meme_03"
+  ],
+  "emojis": {
+    "meme_01": [
+      "😂",
+      "🐱",
+      "🎵"
+    ],
+    "meme_02": [
+      "😂",
+      "🐉"
+    ],
+    "meme_03": [
+      "😂",
+      "🐉"
+    ]
+  },
+  "legacy_version": "2",
+  "legacy_fingerprint": "bae2cf93ef838d53a12eeabef6b7a7bbee2d9e2bcf252487dd0bf2b08503c02f"
+}

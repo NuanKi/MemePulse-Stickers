@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "identifier": "3",
+  "name": "Dragon Ball Z · Vol. 3",
+  "publisher": "MemePulse",
+  "order": 3,
+  "tray_image_file": "tray.png",
+  "temporary": [],
+  "emojis": {
+    "meme_01": [
+      "😂",
+      "🐉"
+    ],
+    "meme_02": [
+      "😂",
+      "🐉"
+    ],
+    "meme_03": [
+      "😂",
+      "🐉"
+    ],
+    "meme_04": [
+      "😂",
+      "🐉"
+    ],
+    "meme_05": [
+      "😂",
+      "🐉"
+    ],
+    "meme_06": [
+      "😂",
+      "🐉"
+    ],
+    "meme_07": [
+      "😂",
+      "🐉"
+    ]
+  },
+  "legacy_version": "1",
+  "legacy_fingerprint": "a599d03a4a1acbd0542f8855f58d5a82a44c0b4a38673e91790824b196c27304"
+}

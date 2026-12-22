@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "identifier": "1",
+  "name": "Dragon Ball Z · Vol. 2",
+  "publisher": "MemePulse",
+  "order": 2,
+  "tray_image_file": "tray.png",
+  "temporary": [],
+  "emojis": {
+    "meme_01": [
+      "😂",
+      "🐉"
+    ],
+    "meme_02": [
+      "😂",
+      "🐉"
+    ],
+    "meme_03": [
+      "😂",
+      "🐉"
+    ],
+    "meme_04": [
+      "😂",
+      "🐉"
+    ],
+    "meme_05": [
+      "😂",
+      "🐉"
+    ],
+    "meme_06": [
+      "😂",
+      "🐉"
+    ],
+    "meme_07": [
+      "😂",
+      "🐉"
+    ],
+    "meme_08": [
+      "😂",
+      "🐉"
+    ],
+    "meme_09": [
+      "😂",
+      "🐉"
+    ],
+    "meme_10": [
+      "😂",
+      "🐉"
+    ]
+  },
+  "legacy_version": "2",
+  "legacy_fingerprint": "dbb5f4b6f764035e98404bb63a6ef4e4bdfc96ebd17b21ceeddd6c6cba159dbe"
+}
