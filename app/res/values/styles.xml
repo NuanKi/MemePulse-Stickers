@@ -1,0 +1,27 @@
+<resources>
+    <style name="MemePulseLightTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#1C69C2</item>
+        <item name="android:windowBackground">#F6F5F4</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">#F6F5F4</item>
+        <item name="android:navigationBarColor">#F6F5F4</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="MemePulseDarkTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#78AEED</item>
+        <item name="android:windowBackground">#242424</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#242424</item>
+        <item name="android:navigationBarColor">#242424</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="MemePulseTheme" parent="MemePulseLightTheme"/>
+    <style name="MemePulseDialogMotion">
+        <item name="android:windowEnterAnimation">@anim/mp_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/mp_dialog_exit</item>
+    </style>
+</resources>

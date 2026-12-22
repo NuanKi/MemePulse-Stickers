@@ -1,0 +1,27 @@
+# Generated Android files and local SDK configuration
+/app/build/
+/app/.gradle/
+.gradle/
+local.properties
+*.apk
+*.apk.idsig
+*.dex
+*.class
+# Signing keys and secrets must never enter Git.
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+*.secret
+.env
+.env.*
+keystore.properties
+*.keystore.b64
+# Editor and OS caches
+.idea/
+.vscode/
+__pycache__/
+*.pyc
+.DS_Store

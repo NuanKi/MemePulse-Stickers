@@ -23,3 +23,9 @@ Crea otra carpeta con nombre corto (letras, números, guiones), un `pack.json` c
 WEBP animado, 512×512, máximo 500 KB, hasta 10 segundos y sin bordes blancos. Audio OPUS opcional, máximo 256 KB y hasta 10 segundos. La app valida los archivos y mantiene el catálogo anterior si no puede sincronizar una revisión completa. WhatsApp requiere al menos tres stickers por paquete. Después de sincronizar, usa el diálogo nativo para administrar/actualizar paquetes instalados si WhatsApp todavía muestra contenido antiguo.
 
 Los archivos multimedia provienen de clips compartidos por el usuario; no se concede una licencia sobre material de terceros.
+
+## Código fuente Android
+
+El proyecto de MemePulse está en [`app/`](app/); incluye código, recursos, pruebas y scripts de construcción. La copia local del catálogo se genera desde `packs/` al compilar, sin duplicar archivos en el repositorio. Consulta [la guía de compilación y firma](app/README.md).
+
+Los cambios de la aplicación pueden iniciar GitHub Actions; los cambios únicamente en `packs/` se descargan dinámicamente y no necesitan otro APK. Las versiones instalables se publican por etiqueta con la firma original; esa clave privada se mantiene fuera de Git.
