@@ -21,8 +21,8 @@ compile() {
 }
 PKG=src/io/github/nuanki/memepulse
 mapfile -t tests < <(find tests -name '*.java' | sort)
-compile -d build/test-classes "$PKG"/{PackState,Appearance,LayoutMetrics,CatalogRules,MediaChecks}.java "${tests[@]}"
-for t in PackStateTest AppearanceTest LayoutMetricsTest CatalogRulesTest; do
+compile -d build/test-classes "$PKG"/{PackState,Appearance,LayoutMetrics,CatalogRules,MediaChecks,StudioMath,AnimatedWebp}.java "${tests[@]}"
+for t in PackStateTest AppearanceTest LayoutMetricsTest CatalogRulesTest StudioMathTest; do
   java -cp build/test-classes io.github.nuanki.memepulse."$t"
 done
 java -cp build/test-classes io.github.nuanki.memepulse.MediaChecksTest build/assets

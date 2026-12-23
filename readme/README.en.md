@@ -8,7 +8,7 @@
 
 [Español](../README.md) · **English** · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-6.0-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.0-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
 
 [Features](#features) · [Installation](#installation) · [Create packs](../docs/guide/packs.en.md) · [Privacy](../PRIVACY.md#english) · [Documentation](#documentation)
 
@@ -24,6 +24,12 @@ MemePulse is a native Android app for browsing, previewing and importing animate
 | **Pack management** · Add and manage packs through WhatsApp's native dialog. | **Offline access** · Keep the last complete catalogue on your device. |
 | **Personalization** · Adwaita-inspired UI, light/dark/system themes and eight accent colors. | **Accessibility** · Sound, motion and auto-sync settings. |
 | **Automatic placeholders** · Temporary stickers hide as the pack reaches three permanent stickers. | **Privacy** · No accounts, ads or built-in analytics. |
+
+## MemePulse Studio
+
+Import videos and edit them locally: trim, crop, split, step through frames, repair fades, change speed, add text and edit sound. Switch between **Fit** (complete image with transparent padding) and **Fill** (crop to the square). Save private projects and sticker packs without uploading them to GitHub.
+
+[Studio guide (ES / EN)](../docs/guide/studio.md)
 
 ## Installation
 

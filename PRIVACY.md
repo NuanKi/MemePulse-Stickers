@@ -1,7 +1,7 @@
 # Política de privacidad de MemePulse
 
 **Última actualización:** 22 de diciembre de 2026  
-**Aplicación:** MemePulse 6.0 (Android; `io.github.nuanki.memepulse`)
+**Aplicación:** MemePulse 7.0 (Android; `io.github.nuanki.memepulse`)
 
 MemePulse es una aplicación para explorar, previsualizar e importar paquetes de stickers a WhatsApp. Esta política describe el funcionamiento de la aplicación y su catálogo público.
 
@@ -9,7 +9,7 @@ MemePulse es una aplicación para explorar, previsualizar e importar paquetes de
 
 MemePulse no solicita crear una cuenta ni iniciar sesión. No incorpora publicidad, herramientas de analítica, SDK de seguimiento ni un servicio propio de recopilación de datos personales.
 
-No solicita acceso a los contactos, mensajes, número de teléfono, ubicación, cámara, micrófono ni fotografías personales. Tampoco lee el contenido de las conversaciones de WhatsApp.
+No solicita acceso a los contactos, mensajes, número de teléfono, ubicación, cámara, micrófono ni acceso general a fotografías personales. Studio permite seleccionar voluntariamente vídeos o archivos de audio mediante el selector del sistema. Tampoco lee el contenido de las conversaciones de WhatsApp.
 
 La aplicación guarda en su almacenamiento privado de Android:
 
@@ -17,11 +17,13 @@ La aplicación guarda en su almacenamiento privado de Android:
 - El catálogo de stickers descargado, sus imágenes, audios, versiones e identificadores de archivos.
 - La fecha y hora de la última sincronización correcta.
 
+- Studio conserva localmente copias de los archivos que el usuario selecciona (hasta 250 MB por archivo), instrucciones de edición y stickers/sonidos generados. No sube contenido personal a GitHub. Las copias y proyectos se eliminan al borrar los datos de la app. Los stickers solo se comparten con WhatsApp mediante su integración de paquetes cuando el usuario añade un paquete.
+
 Estos datos se utilizan para mostrar el catálogo, mantener las preferencias y permitir el funcionamiento sin conexión. No se envían al desarrollador. El manifiesto de Android desactiva la copia de seguridad automática de la aplicación.
 
 ## 2. Conexiones y sincronización con GitHub
 
-Para actualizar el catálogo, MemePulse solicita archivos públicos por HTTPS desde `api.github.com` y `raw.githubusercontent.com`. Las solicitudes incluyen las rutas de los recursos públicos y un encabezado de identificación de la versión de la aplicación (`MemePulse/6.0`). No necesitan una cuenta de GitHub ni incluyen un identificador personal generado por MemePulse. La sincronización automática está activada inicialmente y puede deshabilitarse en los ajustes; también se puede actualizar el catálogo manualmente.
+Para actualizar el catálogo, MemePulse solicita archivos públicos por HTTPS desde `api.github.com` y `raw.githubusercontent.com`. Las solicitudes incluyen las rutas de los recursos públicos y un encabezado de identificación de la versión de la aplicación (`MemePulse/7.0`). No necesitan una cuenta de GitHub ni incluyen un identificador personal generado por MemePulse. La sincronización automática está activada inicialmente y puede deshabilitarse en los ajustes; también se puede actualizar el catálogo manualmente.
 
 GitHub y su infraestructura pueden recibir información técnica habitual de una conexión, como la dirección IP, la fecha y hora de la solicitud y los encabezados HTTP. Su tratamiento y conservación se rigen por la [Declaración de privacidad de GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). MemePulse no controla esos registros.
 
@@ -64,19 +66,19 @@ El [código fuente de la aplicación](app/) está disponible para consultar cóm
 ## English
 
 **Last updated:** December 22, 2026  
-**Application:** MemePulse 6.0 (Android; `io.github.nuanki.memepulse`)
+**Application:** MemePulse 7.0 (Android; `io.github.nuanki.memepulse`)
 
 MemePulse lets users explore, preview and import sticker packs into WhatsApp. This policy describes the app and its public catalogue.
 
 ### Data used by the app
 
-MemePulse requires no account or login and includes no ads, analytics, tracking SDKs or developer-run personal data collection service. It does not request access to contacts, messages, phone number, location, camera, microphone or personal photos. It does not read WhatsApp conversations.
+MemePulse requires no account or login and includes no ads, analytics, tracking SDKs or developer-run personal data collection service. It does not request access to contacts, messages, phone number, location, camera, microphone or broad access to personal photos. Studio lets users explicitly select individual video and audio files through the system picker. It does not read WhatsApp conversations.
 
-App-private Android storage contains theme, accent, sound, motion and auto-sync preferences; downloaded catalogue assets, versions and file identifiers; and the time of the last successful sync. These are used to display content, retain preferences and support offline access, and are not sent to the developer. Automatic Android app backup is disabled.
+App-private Android storage contains theme, accent, sound, motion and auto-sync preferences; downloaded catalogue assets, versions and file identifiers; and the time of the last successful sync. Studio also keeps private copies of explicitly selected files (up to 250 MB each), edit instructions, and rendered stickers and sounds. Personal files are not uploaded to GitHub. Clearing app data removes these local copies and projects. Sticker packs are provided to WhatsApp through its pack integration when the user adds a pack. These are used to display content, retain preferences and support offline access, and are not sent to the developer. Automatic Android app backup is disabled.
 
 ### GitHub synchronization
 
-MemePulse downloads public resources over HTTPS from `api.github.com` and `raw.githubusercontent.com`. Requests include public resource paths and the application version user-agent (`MemePulse/6.0`), and do not require a GitHub account or a personal identifier generated by the app. Automatic sync is enabled by default and can be disabled in Settings; manual sync remains available.
+MemePulse downloads public resources over HTTPS from `api.github.com` and `raw.githubusercontent.com`. Requests include public resource paths and the application version user-agent (`MemePulse/7.0`), and do not require a GitHub account or a personal identifier generated by the app. Automatic sync is enabled by default and can be disabled in Settings; manual sync remains available.
 
 GitHub and its infrastructure may receive ordinary connection details such as IP addresses, request times and HTTP headers. Their processing and retention are governed by the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). MemePulse does not control those logs.
 

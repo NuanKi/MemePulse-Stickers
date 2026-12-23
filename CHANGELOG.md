@@ -1,5 +1,14 @@
 # Registro de cambios / Changelog
 
+## 7.0 — Studio
+
+- Editor local de video con línea de tiempo, miniaturas, zoom, recorte de tiempo e imagen, ajuste/relleno, división en proyectos, edición de fotogramas, sustitución del fade, texto, velocidad y audio.
+- Conversión a WebP animado con optimización de tamaño y sonido Opus en Android 10+.
+- Proyectos persistentes, deshacer/rehacer durante la sesión y paquetes privados independientes del catálogo.
+- Se conserva el ID y la firma de 6.0.
+
+**English:** On-device video sticker editor, timeline and frame tools, fit/fill, split, crop, text, speed, optional Opus audio, saved projects and private packs. Existing 6.0 installs can update in place.
+
 ## 6.0
 
 **Español**

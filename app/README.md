@@ -34,3 +34,9 @@ En cada release cambia `android:versionCode` de forma ascendente y actualiza `an
 La copia incluida en cada compilación es un respaldo sin conexión y la primera sincronización utiliza sus archivos si coinciden con GitHub. Las sincronizaciones posteriores descargan solo blobs nuevos, verifican la integridad, conservan el último catálogo completo y actualizan la versión de cada paquete cuando cambian sus recursos. El proveedor de WhatsApp no usa red. Los stickers temporales quedan en GitHub y se ocultan al llegar al mínimo de stickers definitivos.
 
 Para añadir nuevos memes, basta con actualizar `../packs/` (no tocar esta carpeta). Consulta la [guía para crear paquetes](../docs/guide/packs.md) ([English](../docs/guide/packs.en.md)).
+
+## Studio
+
+El editor trabaja sin conexión con APIs nativas de Android, sin descargar motores externos ni incluir ejecutables FFmpeg en el APK. Usa MediaMetadataRetriever para fotogramas, Canvas para encuadre y texto, compresión WebP de Bitmap y ensamblaje RIFF animado; MediaExtractor/MediaCodec y MediaMuxer para audio Opus (API 29+). Android 8/9 puede exportar sin audio. El catálogo y los paquetes privados tienen almacenamiento separado y los dos usan el proveedor autorizado de WhatsApp.
+
+Las pruebas JVM incluyen geometría Ajustar/Rellenar, cronología y estructura WebP. La decodificación, temporización, codificación y reproducción real dependen de los códecs del dispositivo; deben comprobarse en Android antes de considerar el editor estable. Consulta [la guía Studio](../docs/guide/studio.md).

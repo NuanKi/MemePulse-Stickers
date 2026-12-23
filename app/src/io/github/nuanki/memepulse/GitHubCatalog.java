@@ -96,7 +96,7 @@ final class GitHubCatalog {
     private static byte[] bytes(String url,int max)throws IOException{
         HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
         c.setConnectTimeout(12000);c.setReadTimeout(20000);c.setInstanceFollowRedirects(false);
-        c.setRequestProperty("User-Agent","MemePulse/6.0");c.setRequestProperty("Cache-Control","no-cache");
+        c.setRequestProperty("User-Agent","MemePulse/7.0");c.setRequestProperty("Cache-Control","no-cache");
         if(url.startsWith(API))c.setRequestProperty("Accept","application/vnd.github+json");
         try{
             if(c.getResponseCode()!=200)throw new IOException("GitHub HTTP "+c.getResponseCode());

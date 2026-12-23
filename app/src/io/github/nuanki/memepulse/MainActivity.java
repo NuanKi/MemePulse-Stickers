@@ -408,7 +408,7 @@ public final class MainActivity extends Activity {
         info.addView(settingsRow("Ayuda","Cómo añadir, gestionar y reproducir stickers",this::help));gap(info,6);divider(info);gap(info,6);
         info.addView(settingsRow("Crear paquetes","Guía para contribuir al catálogo",()->openLink(GitHubCatalog.GUIDE)));gap(info,6);divider(info);gap(info,6);
         info.addView(settingsRow("Privacidad","Datos y permisos de MemePulse",()->openLink(GitHubCatalog.PRIVACY)));gap(info,6);divider(info);gap(info,6);
-        info.addView(settingsRow("Acerca de MemePulse","Versión 6.0",this::about));gap(info,6);divider(info);gap(info,6);
+        info.addView(settingsRow("Acerca de MemePulse","Versión 7.0",this::about));gap(info,6);divider(info);gap(info,6);
         info.addView(settingsRow("Restablecer ajustes","Vuelve a los valores predeterminados",this::resetSettings));
         gap(body,12);
     }
@@ -462,8 +462,8 @@ public final class MainActivity extends Activity {
             }));
     }
     private void about(){
-        showAlert(new AlertDialog.Builder(this).setTitle("MemePulse 6.0")
-            .setMessage("Paquetes de stickers animados con audio.\n\nDiseño inspirado en Adwaita de GNOME. MemePulse sincroniza el catálogo público de GitHub y conserva los stickers en el dispositivo para usar sin conexión. Tus preferencias se guardan localmente.")
+        showAlert(new AlertDialog.Builder(this).setTitle("MemePulse 7.0")
+            .setMessage("Paquetes de stickers animados con audio y editor Studio local.\n\nDiseño inspirado en Adwaita de GNOME. MemePulse sincroniza el catálogo público de GitHub y conserva los stickers en el dispositivo para usar sin conexión. Tus preferencias se guardan localmente.")
             .setPositiveButton("Cerrar",null));
     }
     private void configureDialogMotion(Dialog d){
@@ -489,6 +489,7 @@ public final class MainActivity extends Activity {
         summary.addView(summaryLabels,new LinearLayout.LayoutParams(0,-2,1));
         homeRefresh=iconButton(SymbolIcon.REFRESH,"Sincronizar catálogo y estado de WhatsApp",this::refreshAll);
         summary.addView(homeRefresh,new LinearLayout.LayoutParams(dp(TARGET),dp(TARGET)));body.addView(summary);gap(body,LG);
+        addButton(body,button("＋ Studio · Crear stickers",PRIMARY,()->startActivity(new Intent(this,StudioActivity.class))));gap(body,LG);
         boolean stacked=LayoutMetrics.stackSegments(pageWidthDp(),getResources().getConfiguration().fontScale);
         LinearLayout filters=stacked?col():row();filters.setBackground(shape(subtle,13,0));pad(filters,XS,XS);
         String[] labels={"Todos","Instalados","Sin añadir"};

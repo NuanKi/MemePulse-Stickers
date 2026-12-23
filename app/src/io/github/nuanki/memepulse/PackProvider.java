@@ -42,15 +42,15 @@ public final class PackProvider extends ContentProvider {
         JSONArray a=root.getJSONArray("sticker_packs");List<Pack> packs=new ArrayList<>();
         for(int i=0;i<a.length();i++)packs.add(new Pack(a.getJSONObject(i)));return packs;
     }
-    private CatalogStore store;
-    @Override public boolean onCreate(){store=CatalogStore.get(getContext());return true;}
-    private Pack find(CatalogStore.Snapshot snapshot,String id){for(Pack p:snapshot.packs)if(p.id.equals(id))return p;return null;}
+    private CatalogStore store; private StudioStore studio;
+    @Override public boolean onCreate(){store=CatalogStore.get(getContext());studio=StudioStore.get(getContext());return true;}
+    private Pack find(CatalogStore.Snapshot snapshot,String id){for(Pack p:snapshot.packs)if(p.id.equals(id))return p;return studio.find(id);}
     private boolean assetPath(CatalogStore.Snapshot snapshot,List<String> p){if(p.size()!=3||!p.get(0).equals("stickers_asset"))return false;Pack pk=find(snapshot,p.get(1));return pk!=null&&pk.ready()&&pk.allows(p.get(2));}
     @Override public Cursor query(Uri u,String[] projection,String selection,String[] args,String sort){
         List<String> p=u.getPathSegments(); MatrixCursor c;CatalogStore.Snapshot snap=store.snapshot();
         if(p.size()>=1 && p.get(0).equals("metadata") && p.size()<=2){
             c=new MatrixCursor(META);
-            for(Pack pk:snap.packs)if(pk.ready()&&(p.size()==1||pk.id.equals(p.get(1))))c.addRow(new Object[]{pk.id,pk.name,pk.publisher,pk.tray,"","","",GitHubCatalog.LINK,GitHubCatalog.PRIVACY,"",pk.version,0,1});
+            List<Pack> all=new ArrayList<>(snap.packs);all.addAll(studio.packs());for(Pack pk:all)if(pk.ready()&&(p.size()==1||pk.id.equals(p.get(1))))c.addRow(new Object[]{pk.id,pk.name,pk.publisher,pk.tray,"","","",GitHubCatalog.LINK,GitHubCatalog.PRIVACY,"",pk.version,0,1});
         }else if(p.size()==2 && p.get(0).equals("stickers")){
             c=new MatrixCursor(STICKERS);Pack pk=find(snap,p.get(1));if(pk!=null&&pk.ready())for(Sticker s:pk.stickers)c.addRow(new Object[]{s.image,s.emoji,s.accessibility.isEmpty()?null:s.accessibility,s.sound.isEmpty()?null:s.sound});
         }else throw new IllegalArgumentException("URI no válida");
@@ -65,7 +65,7 @@ public final class PackProvider extends ContentProvider {
     }
     @Override public AssetFileDescriptor openAssetFile(Uri u,String mode)throws FileNotFoundException{
         List<String> p=u.getPathSegments();CatalogStore.Snapshot snap=store.snapshot();if(!assetPath(snap,p)||!"r".equals(mode))throw new FileNotFoundException("Archivo no disponible");
-        try{return snap.fd(p.get(1)+"/"+p.get(2));}catch(IOException e){throw new FileNotFoundException("Archivo no disponible");}
+        try{return p.get(1).startsWith("local-")?studio.fd(p.get(1),p.get(2)):snap.fd(p.get(1)+"/"+p.get(2));}catch(IOException e){throw new FileNotFoundException("Archivo no disponible");}
     }
     @Override public Uri insert(Uri u,ContentValues v){throw new UnsupportedOperationException("Solo lectura");}
     @Override public int delete(Uri u,String s,String[] a){throw new UnsupportedOperationException("Solo lectura");}
