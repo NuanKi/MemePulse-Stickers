@@ -8,7 +8,7 @@
 
 [Español](../README.md) · [English](README.en.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · **Türkçe** · [العربية](README.ar.md)
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.0-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.7-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
 
 [Paket kılavuzu (ES)](../docs/guide/packs.md) · [Paket kılavuzu (EN)](../docs/guide/packs.en.md) · [Gizlilik politikası](../PRIVACY.md#english)
 
@@ -48,4 +48,4 @@ Hesap, reklam, yerleşik analiz veya takip yoktur. Tercihler ve katalog cihazda 
 
 [GitHub Issues](https://github.com/NuanKi/MemePulse-Stickers/issues) · [Pull requests](https://github.com/NuanKi/MemePulse-Stickers/pulls)
 
-Tam paket kılavuzu İspanyolca ve İngilizce olarak sunulur. Uygulamanın arayüzü şu anda İspanyolcadır.
+Tam paket kılavuzu İspanyolca ve İngilizce olarak sunulur. Uygulamanın arayüzü İspanyolca (varsayılan) ve İngilizce olarak sunulur.

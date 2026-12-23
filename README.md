@@ -8,7 +8,7 @@
 
 **Español** · [English](readme/README.en.md) · [Português (Brasil)](readme/README.pt-BR.md) · [Français](readme/README.fr.md) · [Deutsch](readme/README.de.md) · [Italiano](readme/README.it.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md) · [简体中文](readme/README.zh-CN.md) · [繁體中文](readme/README.zh-TW.md) · [Русский](readme/README.ru.md) · [Українська](readme/README.uk.md) · [Türkçe](readme/README.tr.md) · [العربية](readme/README.ar.md)
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.0-8B5CC6)](CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.7-8B5CC6)](CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
 
 [Características](#características) · [Instalación](#instalación) · [Crear paquetes](docs/guide/packs.md) · [Privacidad](PRIVACY.md) · [Documentación](#documentación)
 
@@ -22,12 +22,12 @@ MemePulse es una aplicación Android nativa para explorar, previsualizar e impor
 | --- | --- |
 | **Animación y sonido** · Previsualiza cada sticker y su audio antes de añadirlo. | **Catálogo dinámico** · Recibe stickers nuevos sin actualizar el APK. |
 | **Gestión de paquetes** · Añade o administra paquetes con el diálogo nativo de WhatsApp. | **Modo sin conexión** · Conserva la última revisión completa en tu dispositivo. |
-| **Personalización** · Interfaz inspirada en Adwaita, temas claro/oscuro/sistema y ocho colores de acento. | **Accesibilidad** · Controles de audio, movimiento y sincronización automática. |
+| **Personalización** · Interfaz inspirada en Adwaita, temas claro/oscuro/sistema y ocho colores de acento compartidos entre temas. | **Accesibilidad** · Controles de audio, movimiento y sincronización automática. |
 | **Temporales automáticos** · Los provisionales se ocultan a medida que un paquete alcanza tres stickers definitivos. | **Privacidad** · Sin cuentas, publicidad ni analítica propia. |
 
 ## MemePulse Studio
 
-Desde **Studio · Crear stickers**, importa un video y trabaja sin conexión: recorta el tiempo y las franjas, divide compilaciones, recorre y modifica fotogramas, sustituye el fade inicial, controla la velocidad y añade texto o audio. Alterna **Ajustar** (imagen completa, fondo transparente) y **Rellenar** (cuadrado completo con recorte). Guarda proyectos y paquetes privados sin publicarlos en GitHub.
+Desde **Studio · Crear stickers**, importa un video y trabaja sin conexión: recorta el tiempo y las franjas, divide compilaciones, recorre y modifica fotogramas, sustituye el fade inicial, controla la velocidad y añade texto o audio. Alterna **Ajustar** (imagen completa, fondo transparente) y **Rellenar** (cuadrado completo con recorte). Guarda proyectos y paquetes privados sin publicarlos en GitHub. El modo automático prioriza los FPS y puedes estimar o comprobar el peso exacto antes de exportar.
 
 [Guía del editor (ES / EN)](docs/guide/studio.md)
 
@@ -83,4 +83,4 @@ El script genera una copia de respaldo del catálogo, ejecuta las pruebas y cons
 
 ¿Encontraste un error o quieres proponer un paquete? Consulta [CONTRIBUTING.md](CONTRIBUTING.md) y las [incidencias de GitHub](https://github.com/NuanKi/MemePulse-Stickers/issues). Los archivos multimedia de terceros siguen sujetos a los derechos de sus respectivos titulares.
 
-Las lenguas de este README son traducciones de la documentación; la interfaz actual de la aplicación está en español.
+La interfaz está disponible en **español (predeterminado) e inglés**, seleccionables en Ajustes → Idioma. Las demás lenguas corresponden a la documentación.

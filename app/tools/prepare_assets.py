@@ -89,3 +89,6 @@ for _,_,folder,info in sorted(configs):
 if not packs or total>100*1024*1024:
     raise ValueError("Invalid offline catalogue size")
 (out/"contents.json").write_text(json.dumps({"sticker_packs":packs},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+# Bundle the unmodified official Font Awesome font and its license for offline UI rendering.
+shutil.copytree(ROOT / "app/assets/fonts", out / "fonts")

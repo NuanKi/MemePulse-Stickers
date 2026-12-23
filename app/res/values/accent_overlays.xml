@@ -1,0 +1,18 @@
+<resources>
+    <style name="MemePulseAccent_blue_light"><item name="android:colorAccent">#48688E</item></style>
+    <style name="MemePulseAccent_blue_dark"><item name="android:colorAccent">#78AEED</item></style>
+    <style name="MemePulseAccent_teal_light"><item name="android:colorAccent">#366E68</item></style>
+    <style name="MemePulseAccent_teal_dark"><item name="android:colorAccent">#63C9BE</item></style>
+    <style name="MemePulseAccent_green_light"><item name="android:colorAccent">#4A7451</item></style>
+    <style name="MemePulseAccent_green_dark"><item name="android:colorAccent">#87D394</item></style>
+    <style name="MemePulseAccent_amber_light"><item name="android:colorAccent">#7F6133</item></style>
+    <style name="MemePulseAccent_amber_dark"><item name="android:colorAccent">#FFC267</item></style>
+    <style name="MemePulseAccent_orange_light"><item name="android:colorAccent">#8C573E</item></style>
+    <style name="MemePulseAccent_orange_dark"><item name="android:colorAccent">#FF9F72</item></style>
+    <style name="MemePulseAccent_red_light"><item name="android:colorAccent">#99575A</item></style>
+    <style name="MemePulseAccent_red_dark"><item name="android:colorAccent">#FF9297</item></style>
+    <style name="MemePulseAccent_pink_light"><item name="android:colorAccent">#85586D</item></style>
+    <style name="MemePulseAccent_pink_dark"><item name="android:colorAccent">#F3A0C7</item></style>
+    <style name="MemePulseAccent_purple_light"><item name="android:colorAccent">#6A5C8C</item></style>
+    <style name="MemePulseAccent_purple_dark"><item name="android:colorAccent">#C1A8FF</item></style>
+</resources>

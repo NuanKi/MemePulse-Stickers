@@ -8,7 +8,7 @@
 
 [Español](../README.md) · [English](README.en.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.0-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.7-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
 
 [贴纸包指南 (ES)](../docs/guide/packs.md) · [贴纸包指南 (EN)](../docs/guide/packs.en.md) · [隐私政策](../PRIVACY.md#english)
 
@@ -48,4 +48,4 @@ MemePulse 是一款原生 Android 应用，可浏览、预览带声音的动画�
 
 [GitHub Issues](https://github.com/NuanKi/MemePulse-Stickers/issues) · [Pull requests](https://github.com/NuanKi/MemePulse-Stickers/pulls)
 
-完整的贴纸包指南提供西班牙语和英语版本。应用当前界面为西班牙语。
+完整的贴纸包指南提供西班牙语和英语版本。应用界面支持西班牙语（默认）和英语。

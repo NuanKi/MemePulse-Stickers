@@ -10,9 +10,12 @@ public class AppearanceTest {
         check("system".equals(Appearance.theme("invalid")));
         check("blue".equals(Appearance.accent("invalid").id));
         for(Appearance.Accent a:Appearance.ACCENTS){
-            check(contrast(a.light,Appearance.accentInk(false))>=4.5);
-            check(contrast(a.dark,Appearance.accentInk(true))>=4.5);
+            check(a.color(false)==a.color(true));
+            check(contrast(a.color(false),Appearance.accentInk(false))>=4.5);
+            check(contrast(a.color(true),Appearance.accentInk(true))>=4.5);
+            for(int surface:new int[]{0xfff6f5f4,0xffffffff,0xffeeedeb})check(contrast(a.foreground(false),surface)>=4.5);
+            for(int surface:new int[]{0xff242424,0xff303030,0xff3b3b3b})check(contrast(a.foreground(true),surface)>=4.5);
         }
-        System.out.println("Appearance: 22 assertions passed (16 accent contrast checks)");
+        System.out.println("Appearance: 78 assertions passed (identical accent colors and AA text contrast)");
     }
 }

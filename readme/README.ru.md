@@ -8,7 +8,7 @@
 
 [Español](../README.md) · [English](README.en.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **Русский** · [Українська](README.uk.md) · [Türkçe](README.tr.md) · [العربية](README.ar.md)
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.0-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.7-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
 
 [Руководство по наборам (ES)](../docs/guide/packs.md) · [Руководство по наборам (EN)](../docs/guide/packs.en.md) · [Политика конфиденциальности](../PRIVACY.md#english)
 
@@ -48,4 +48,4 @@ Android 8.0 или новее и актуальный WhatsApp. Подписан
 
 [GitHub Issues](https://github.com/NuanKi/MemePulse-Stickers/issues) · [Pull requests](https://github.com/NuanKi/MemePulse-Stickers/pulls)
 
-Подробное руководство по наборам доступно на испанском и английском языках. Интерфейс приложения сейчас на испанском.
+Подробное руководство по наборам доступно на испанском и английском языках. Интерфейс доступен на испанском (по умолчанию) и английском языках.

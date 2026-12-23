@@ -8,7 +8,7 @@
 
 [Español](../README.md) · [English](README.en.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [Русский](README.ru.md) · [Українська](README.uk.md) · [Türkçe](README.tr.md) · **العربية**
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.0-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#) [![MemePulse](https://img.shields.io/badge/MemePulse-7.7-8B5CC6)](../CHANGELOG.md) [![Android APK](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml/badge.svg)](https://github.com/NuanKi/MemePulse-Stickers/actions/workflows/android.yml)
 
 [دليل الحزم (ES)](../docs/guide/packs.md) · [دليل الحزم (EN)](../docs/guide/packs.en.md) · [سياسة الخصوصية](../PRIVACY.md#english)
 
@@ -48,4 +48,4 @@ MemePulse تطبيق أندرويد أصلي لتصفح الملصقات الم�
 
 [GitHub Issues](https://github.com/NuanKi/MemePulse-Stickers/issues) · [Pull requests](https://github.com/NuanKi/MemePulse-Stickers/pulls)
 
-دليل الحزم الكامل متاح بالإسبانية والإنجليزية. واجهة التطبيق الحالية باللغة الإسبانية.
+دليل الحزم الكامل متاح بالإسبانية والإنجليزية. واجهة التطبيق متاحة بالإسبانية (افتراضيًا) والإنجليزية.

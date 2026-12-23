@@ -11,8 +11,6 @@ on:
     paths:
       - 'app/**'
       - '.github/workflows/android.yml'
-  release:
-    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -24,6 +22,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      release_tag: ${{ steps.release_version.outputs.tag }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -39,6 +39,29 @@ jobs:
         run: sdkmanager --install 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build and test
         run: bash app/build.sh --unsigned
+      - name: Select release version
+        id: release_version
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(cat app/build/VERSION.txt)"
+          tag="v$version"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            [ "$GITHUB_REF_NAME" = "$tag" ] || { echo 'Tag and versionName do not match.' >&2; exit 1; }
+          elif [ "$GITHUB_REF" = refs/heads/main ]; then
+            # Publish stable numeric version bumps automatically. Preview builds stay unsigned in CI.
+            [[ "$version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]] || exit 0
+          else
+            exit 0
+          fi
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$tag already published; not replacing it."
+            exit 0
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: MemePulse-unsigned
@@ -49,7 +72,7 @@ jobs:
           retention-days: 14
 
   release:
-    if: (github.event_name == 'push' || github.event_name == 'release') && startsWith(github.ref, 'refs/tags/v')
+    if: needs.build.outputs.release_tag != ''
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -74,13 +97,14 @@ jobs:
       - name: Verify tag and sign the tested APK
         shell: bash
         env:
+          RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
           MEMEPULSE_SIGNING_KEY_B64: ${{ secrets.MEMEPULSE_SIGNING_KEY_B64 }}
           MEMEPULSE_STOREPASS: ${{ secrets.MEMEPULSE_STOREPASS }}
           MEMEPULSE_KEYPASS: ${{ secrets.MEMEPULSE_KEYPASS }}
           MEMEPULSE_KEY_ALIAS: ${{ secrets.MEMEPULSE_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          [ "$GITHUB_REF_NAME" = "v$(cat app/build/VERSION.txt)" ] || { echo 'Tag and versionName do not match.' >&2; exit 1; }
+          [ "$RELEASE_TAG" = "v$(cat app/build/VERSION.txt)" ] || { echo 'Tag and versionName do not match.' >&2; exit 1; }
           : "${MEMEPULSE_SIGNING_KEY_B64:?Configure the original signing key in release secrets}"
           export MEMEPULSE_KEYSTORE="$(mktemp "$RUNNER_TEMP/memepulse.XXXXXX")"
           trap 'rm -f "$MEMEPULSE_KEYSTORE"' EXIT
@@ -91,14 +115,30 @@ jobs:
       - name: Publish signed release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
         run: |
           set -euo pipefail
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --json assets > "$RUNNER_TEMP/memepulse-release.json" 2>/dev/null; then
-            if jq -e '.assets[] | select(.name == "MemePulse.apk")' "$RUNNER_TEMP/memepulse-release.json" >/dev/null; then
-              echo "MemePulse.apk is already published; preserving the existing asset."
-            else
-              gh release upload "$GITHUB_REF_NAME" app/build/MemePulse.apk --repo "$GITHUB_REPOSITORY"
-            fi
-          else
-            gh release create "$GITHUB_REF_NAME" app/build/MemePulse.apk --repo "$GITHUB_REPOSITORY" --verify-tag --title "MemePulse $GITHUB_REF_NAME" --generate-notes
+          # Never replace an existing release or attach an APK to a different commit.
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$RELEASE_TAG already published."
+            exit 0
           fi
+          args=(--repo "$GITHUB_REPOSITORY" --title "MemePulse $RELEASE_TAG")
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            args+=(--verify-tag)
+          else
+            existing="$(git ls-remote --tags "https://github.com/$GITHUB_REPOSITORY.git" "refs/tags/$RELEASE_TAG" "refs/tags/$RELEASE_TAG^{}")"
+            if [ -n "$existing" ]; then
+              target="$(printf '%s\n' "$existing" | tail -n 1 | cut -f1)"
+              [ "$target" = "$GITHUB_SHA" ] || { echo "Tag points to another commit." >&2; exit 1; }
+              args+=(--verify-tag)
+            else
+              args+=(--target "$GITHUB_SHA")
+            fi
+          fi
+          if [[ "$RELEASE_TAG" == *-preview ]]; then args+=(--prerelease); fi
+          version="${RELEASE_TAG#v}"
+          # Spanish-first release notes, using the corresponding changelog section.
+          awk -v version="$version" '$1=="##" && $2==version { found=1; next } found && /^## / {exit} found {print}' CHANGELOG.md > /tmp/memepulse-release-notes.md
+          if [ -s /tmp/memepulse-release-notes.md ]; then args+=(--notes-file /tmp/memepulse-release-notes.md); else args+=(--generate-notes); fi
+          gh release create "$RELEASE_TAG" app/build/MemePulse.apk "${args[@]}"

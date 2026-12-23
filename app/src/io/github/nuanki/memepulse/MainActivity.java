@@ -52,7 +52,7 @@ import static io.github.nuanki.memepulse.WhatsAppBridge.BUSINESS;
 public final class MainActivity extends Activity {
     private static final int HOME=0,DETAIL=1,MANAGE=2,SETTINGS=3,ADD_REQUEST=42;
     private static final int PRIMARY=0,SECONDARY=1,FLAT=2,DANGER=3;
-    private int bg,surface,subtle,border,ink,muted,accent,accentInk,good,goodBg,warning,warningBg,destructive;
+    private int bg,surface,subtle,border,ink,muted,accent,accentInk,accentForeground,good,goodBg,warning,warningBg,destructive;
     private boolean dark;
     private SharedPreferences prefs;
     private String themeMode,accentId;
@@ -93,6 +93,11 @@ public final class MainActivity extends Activity {
     private PackProvider.Pack previewPack;
     private int previewIndex;
 
+    @Override protected void attachBaseContext(android.content.Context base){
+        super.attachBaseContext(LocaleSettings.wrap(base));
+    }
+    private String s(int id){return getString(id);}
+
     @Override public void onCreate(Bundle saved){
         prefs=getSharedPreferences("preferences",MODE_PRIVATE);
         themeMode=Appearance.theme(prefs.getString("theme",Appearance.SYSTEM));
@@ -105,6 +110,7 @@ public final class MainActivity extends Activity {
         // switches and other native UI match a forced light/dark preference.
         int theme=getResources().getIdentifier(dark?"MemePulseDarkTheme":"MemePulseLightTheme","style",getPackageName());
         if(theme!=0)setTheme(theme);
+        getTheme().applyStyle(AppearanceTheme.overlay(this,accentId,dark),true);
         super.onCreate(saved);
         palette();
         getWindow().setStatusBarColor(bg);
@@ -127,12 +133,12 @@ public final class MainActivity extends Activity {
         // Neutral surfaces, Adwaita-style blue accent, semantic status colors and generous rounding.
         if(dark){
             bg=0xff242424;surface=0xff303030;subtle=0xff3a3a3a;border=0xff464646;ink=0xfff4f4f4;muted=0xffc1c1c1;
-            accent=0xff78aeed;accentInk=0xff10243e;good=0xffa1dda9;goodBg=0xff253e2b;warning=0xfff2cb7d;warningBg=0xff463a24;destructive=0xffff9595;
+            good=0xffa1dda9;goodBg=0xff253e2b;warning=0xfff2cb7d;warningBg=0xff463a24;destructive=0xffff9595;
         }else{
             bg=0xfff6f5f4;surface=0xffffffff;subtle=0xffeeedeb;border=0xffe0dfdd;ink=0xff242424;muted=0xff646464;
-            accent=0xff1c69c2;accentInk=Color.WHITE;good=0xff236a3b;goodBg=0xffe4f3e6;warning=0xff835b12;warningBg=0xffffedcc;destructive=0xffb3262e;
+            good=0xff236a3b;goodBg=0xffe4f3e6;warning=0xff835b12;warningBg=0xffffedcc;destructive=0xffb3262e;
         }
-        accent=Appearance.accent(accentId).color(dark);accentInk=Appearance.accentInk(dark);
+        Appearance.Accent selected=Appearance.accent(accentId);accent=selected.color(dark);accentInk=Appearance.accentInk(dark);accentForeground=selected.foreground(dark);
     }
     @Override protected void onResume(){super.onResume();started=true;if(statesDirty){statesDirty=false;applyStatusChange();}adoptCatalogue();refresh();if(autoSync)syncCatalogue(false);}
     @Override protected void onPause(){super.onPause();started=false;if(preview!=null)preview.dismiss();}
@@ -159,24 +165,24 @@ public final class MainActivity extends Activity {
             handler.post(()->{
                 if(isDestroyed()||isFinishing())return;
                 syncing=false;
-                if(!result.skipped)catalogMessage=result.message;
+                if(!result.skipped)catalogMessage=LocaleSettings.diagnostic(this,result.message);
                 adoptCatalogue();updateRefreshUi();
                 if(!result.skipped)refresh();
             });
         });
     }
     private String catalogStatus(){
-        if(syncing)return "Sincronizando catálogo…";
+        if(syncing)return s(R.string.ui_sincronizando_catalogo);
         if(!catalogMessage.isEmpty())return catalogMessage;
         long time=catalog.lastSuccess();
-        if(time==0)return "Catálogo local · pendiente de sincronizar";
-        return "Última sincronización: "+android.text.format.DateFormat.getDateFormat(this).format(new java.util.Date(time))+" "+android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(time));
+        if(time==0)return s(R.string.ui_catalogo_local_pendiente_de_sincronizar);
+        return s(R.string.ui_ultima_sincronizacion)+android.text.format.DateFormat.getDateFormat(this).format(new java.util.Date(time))+" "+android.text.format.DateFormat.getTimeFormat(this).format(new java.util.Date(time));
     }
     private void refreshAll(){syncCatalogue(true);refresh();}
     private void openRepository(){openLink(GitHubCatalog.LINK);}
     private void openLink(String url){
         try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}
-        catch(RuntimeException ignored){Toast.makeText(this,"No se pudo abrir GitHub",Toast.LENGTH_SHORT).show();}
+        catch(RuntimeException ignored){Toast.makeText(this,s(R.string.ui_no_se_pudo_abrir_github),Toast.LENGTH_SHORT).show();}
     }
     private void refresh(){
         if(isFinishing()||isDestroyed())return;
@@ -206,7 +212,7 @@ public final class MainActivity extends Activity {
     private String summaryText(){
         int installed=0,ready=0;boolean known=true;
         for(PackProvider.Pack p:packs){if(!p.ready())continue;ready++;PackState st=state(p);if(st.added())installed++;if(st.checking()||st.uncertain())known=false;}
-        return refreshing?"Comprobando WhatsApp…":known?installed+" de "+ready+" añadidos a WhatsApp":installed+" confirmados en WhatsApp";
+        return refreshing?s(R.string.ui_comprobando_whatsapp):known?installed+s(R.string.ui_de)+ready+s(R.string.ui_anadidos_a_whatsapp):installed+s(R.string.ui_confirmados_en_whatsapp);
     }
     private void updateRefreshUi(){
         if(screen==HOME){
@@ -214,10 +220,10 @@ public final class MainActivity extends Activity {
             if(homeRefresh!=null){homeRefresh.setEnabled(!refreshing&&!syncing);homeRefresh.setAlpha(refreshing||syncing?.5f:1f);}
             if(homeCatalog!=null)homeCatalog.setText(catalogStatus());
         }else if(screen==MANAGE&&manageRefresh!=null){
-            manageRefresh.setText(refreshing?"Comprobando…":"Comprobar estado");manageRefresh.setEnabled(!refreshing);
+            manageRefresh.setText(refreshing?s(R.string.ui_comprobando):s(R.string.ui_comprobar_estado));manageRefresh.setEnabled(!refreshing);
         }else if(screen==SETTINGS){
             if(settingsCatalog!=null)settingsCatalog.setText(catalogStatus());
-            if(settingsSync!=null){settingsSync.setEnabled(!syncing);settingsSync.setText(syncing?"Sincronizando…":"Sincronizar ahora");}
+            if(settingsSync!=null){settingsSync.setEnabled(!syncing);settingsSync.setText(syncing?s(R.string.ui_sincronizando):s(R.string.ui_sincronizar_ahora));}
         }
     }
     private PackState state(PackProvider.Pack pack){
@@ -260,11 +266,11 @@ public final class MainActivity extends Activity {
         v.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);v.setIncludeFontPadding(false);v.setLineSpacing(dp(2),1f);return v;
     }
     private Button button(String label,int style,Runnable click){
-        Button b=new Button(this);b.setAllCaps(false);b.setText(label);b.setTextSize(14);b.setLetterSpacing(0f);
+        FaButton b=new FaButton(this);b.setAllCaps(false);b.setUiLabel(label);b.setTextSize(14);b.setLetterSpacing(0f);
         b.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));b.setStateListAnimator(null);b.setElevation(0);b.setMinWidth(0);b.setMinimumWidth(0);
         b.setMinHeight(dp(TARGET));b.setMinimumHeight(dp(TARGET));b.setGravity(Gravity.CENTER);pad(b,MD,SM);
         int fill=style==PRIMARY?accent:style==FLAT?Color.TRANSPARENT:subtle;
-        b.setTextColor(style==PRIMARY?accentInk:style==DANGER?destructive:style==FLAT?accent:ink);
+        b.setTextColor(style==PRIMARY?accentInk:style==DANGER?destructive:style==FLAT?accentForeground:ink);
         b.setBackground(ripple(fill,12,0));b.setOnClickListener(v->click.run());Motion.press(b,reduceMotion,.985f);return b;
     }
     private void addButton(LinearLayout l,Button b){l.addView(b,new LinearLayout.LayoutParams(-1,-2));}
@@ -273,18 +279,18 @@ public final class MainActivity extends Activity {
         TextView b=text(label,12,fg,true);pad(b,SM,XS);b.setBackground(shape(fill,12,0));return b;
     }
     private String stateLabel(PackState st){
-        if(st.added())return st.available()?"Instalado parcialmente":"Instalado";
-        if(st.checking())return "Comprobando…";
-        if(st.uncertain())return "Estado no disponible";
-        if(st.absent())return "Sin WhatsApp";
-        return "Sin añadir";
+        if(st.added())return st.available()?s(R.string.ui_instalado_parcialmente):s(R.string.ui_instalado);
+        if(st.checking())return s(R.string.ui_comprobando);
+        if(st.uncertain())return s(R.string.ui_estado_no_disponible);
+        if(st.absent())return s(R.string.ui_sin_whatsapp);
+        return s(R.string.ui_sin_anadir);
     }
     private TextView stateBadge(PackState st){
         return badge(stateLabel(st),st.added()?good:st.uncertain()?warning:muted,st.added()?goodBg:st.uncertain()?warningBg:subtle);
     }
     private String statusLabel(Status s){
-        switch(s){case ADDED:return "Instalado";case NOT_ADDED:return "Sin añadir";case ABSENT:return "No instalado";
-            case CHECKING:return "Comprobando…";default:return "No se pudo comprobar";}
+        switch(s){case ADDED:return s(R.string.ui_instalado);case NOT_ADDED:return s(R.string.ui_sin_anadir);case ABSENT:return s(R.string.ui_no_instalado);
+            case CHECKING:return s(R.string.ui_comprobando);default:return s(R.string.ui_no_se_pudo_comprobar);}
     }
     private TextView statusBadge(Status s){
         return badge(statusLabel(s),s==Status.ADDED?good:s==Status.UNKNOWN?warning:muted,s==Status.ADDED?goodBg:s==Status.UNKNOWN?warningBg:subtle);
@@ -318,7 +324,7 @@ public final class MainActivity extends Activity {
         }
         else renderManage(body,selected);
         screenHost.setBackgroundColor(bg);
-        if(Build.VERSION.SDK_INT>=28)root.setAccessibilityPaneTitle(screen==HOME?"Paquetes":screen==SETTINGS?"Ajustes":screen==DETAIL?"Detalles del paquete":"Gestionar paquete");
+        if(Build.VERSION.SDK_INT>=28)root.setAccessibilityPaneTitle(screen==HOME?s(R.string.ui_paquetes):screen==SETTINGS?s(R.string.ui_ajustes):screen==DETAIL?s(R.string.ui_detalles_del_paquete):s(R.string.ui_gestionar_paquete));
         Motion.show(screenHost,root,motion,reduceMotion,dp(24));
         if(previousScroll>0)sc.post(()->sc.scrollTo(0,previousScroll));
     }
@@ -328,55 +334,53 @@ public final class MainActivity extends Activity {
             ImageView logo=new ImageView(this);logo.setImageResource(getApplicationInfo().icon);
             logo.setContentDescription(null);bar.addView(logo,new LinearLayout.LayoutParams(dp(40),dp(40)));hgap(bar,MD);
             TextView title=text("MemePulse",20,ink,true);bar.addView(title,new LinearLayout.LayoutParams(0,-2,1));
-            ImageButton menu=iconButton(SymbolIcon.MENU,"Abrir ajustes",()->{rememberScroll();screen=SETTINGS;render(false,Motion.Change.ENTER);});
+            ImageButton menu=iconButton(FaIcon.MENU,s(R.string.ui_abrir_ajustes),()->{rememberScroll();screen=SETTINGS;render(false,Motion.Change.ENTER);});
             bar.addView(menu,new LinearLayout.LayoutParams(dp(48),dp(48)));
         }else{
-            ImageButton back=iconButton(SymbolIcon.BACK,"Atrás",this::onBackPressed);bar.addView(back,new LinearLayout.LayoutParams(dp(TARGET),dp(TARGET)));hgap(bar,MD);
-            TextView title=text(screen==SETTINGS?"Ajustes":screen==MANAGE?"Gestionar paquete":"Paquete",19,ink,true);bar.addView(title,new LinearLayout.LayoutParams(0,-2,1));
-            if(screen==MANAGE){ImageButton b=iconButton(SymbolIcon.REFRESH,"Comprobar estado",this::refresh);bar.addView(b,new LinearLayout.LayoutParams(dp(TARGET),dp(TARGET)));}
+            ImageButton back=iconButton(FaIcon.BACK,s(R.string.ui_atras),this::onBackPressed);bar.addView(back,new LinearLayout.LayoutParams(dp(TARGET),dp(TARGET)));hgap(bar,MD);
+            TextView title=text(screen==SETTINGS?s(R.string.ui_ajustes):screen==MANAGE?s(R.string.ui_gestionar_paquete):s(R.string.ui_paquete),19,ink,true);bar.addView(title,new LinearLayout.LayoutParams(0,-2,1));
+            if(screen==MANAGE){ImageButton b=iconButton(FaIcon.SYNC,s(R.string.ui_comprobar_estado),this::refresh);bar.addView(b,new LinearLayout.LayoutParams(dp(TARGET),dp(TARGET)));}
         }
         return bar;
     }
     private ImageButton iconButton(int symbol,String description,Runnable click){
-        ImageButton b=new ImageButton(this);b.setImageDrawable(new SymbolIcon(symbol,ink,dp(24),getResources().getConfiguration().getLayoutDirection()==View.LAYOUT_DIRECTION_RTL));
+        ImageButton b=new ImageButton(this);b.setImageDrawable(new FaIcon(this,symbol,ink,dp(20),getResources().getConfiguration().getLayoutDirection()==View.LAYOUT_DIRECTION_RTL));
         b.setScaleType(ImageView.ScaleType.CENTER);b.setPadding(0,0,0,0);b.setBackground(ripple(subtle,12,0));b.setContentDescription(description);
         b.setMinimumWidth(dp(TARGET));b.setMinimumHeight(dp(TARGET));b.setOnClickListener(v->click.run());Motion.press(b,reduceMotion,.96f);return b;
     }
-    /** Symbolic header icons share the same grid/weight; no allocations in draw(). */
-    private static final class SymbolIcon extends Drawable {
-        static final int MENU=0,BACK=1,REFRESH=2;
-        final Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);final int size,kind;final boolean rtl;
-        final RectF arc=new RectF(4.5f,4.5f,19.5f,19.5f);
-        SymbolIcon(int kind,int color,int s,boolean rtl){this.kind=kind;this.rtl=rtl;size=s;p.setColor(color);p.setStyle(Paint.Style.STROKE);p.setStrokeWidth(2.0f);p.setStrokeCap(Paint.Cap.ROUND);}
-        @Override public void draw(Canvas c){
-            c.save();c.translate(getBounds().left,getBounds().top);c.scale(getBounds().width()/24f,getBounds().height()/24f);
-            if(kind==MENU){c.drawLine(4,6,20,6,p);c.drawLine(4,12,20,12,p);c.drawLine(4,18,20,18,p);}
-            else if(kind==BACK){if(rtl){c.translate(24,0);c.scale(-1,1);}c.drawLine(19,12,5,12,p);c.drawLine(5,12,11,6,p);c.drawLine(5,12,11,18,p);}
-            else {c.drawArc(arc,42,300,false,p);c.drawLine(19.5f,5.5f,19.5f,12,p);c.drawLine(19.5f,12,13.5f,12,p);}
-            c.restore();
-        }
-        @Override public int getIntrinsicWidth(){return size;} @Override public int getIntrinsicHeight(){return size;}
-        @Override public void setAlpha(int a){p.setAlpha(a);} @Override public void setColorFilter(ColorFilter f){p.setColorFilter(f);}
-        @Override public int getOpacity(){return PixelFormat.TRANSLUCENT;}
-    }
     private void renderSettings(LinearLayout body){
-        body.addView(text("Apariencia",17,ink,true));gap(body,8);
+        body.addView(text(s(R.string.ui_idioma),17,ink,true));gap(body,SM);
+        LinearLayout languages=col();card(body,languages);
+        boolean languageStacked=LayoutMetrics.stackSegments(pageWidthDp(),getResources().getConfiguration().fontScale);
+        LinearLayout choices=languageStacked?col():row();choices.setBackground(shape(subtle,12,0));pad(choices,3,3);
+        String[] languageNames={s(R.string.ui_espanol),s(R.string.ui_english)};
+        String[] languageKeys={LocaleSettings.ES,LocaleSettings.EN};
+        String currentLanguage=LocaleSettings.language(this);
+        for(int i=0;i<languageKeys.length;i++){
+            final String key=languageKeys[i];boolean selected=key.equals(currentLanguage);
+            Button b=button(languageNames[i],SECONDARY,()->setLanguage(key));
+            b.setTextColor(selected?accentInk:muted);b.setBackground(ripple(selected?accent:Color.TRANSPARENT,10,0));
+            b.setSelected(selected);b.setContentDescription(languageNames[i]+(selected?s(R.string.ui_seleccionado):""));
+            choices.addView(b,languageStacked?new LinearLayout.LayoutParams(-1,-2):new LinearLayout.LayoutParams(0,-2,1));
+        }
+        languages.addView(choices);gap(body,XL);
+        body.addView(text(s(R.string.ui_apariencia),17,ink,true));gap(body,8);
         LinearLayout appearance=col();card(body,appearance);
-        appearance.addView(text("Tema",16,ink,true));gap(appearance,4);
-        appearance.addView(text("Elige cómo se muestra MemePulse.",13,muted,false));gap(appearance,12);
+        appearance.addView(text(s(R.string.ui_tema),16,ink,true));gap(appearance,4);
+        appearance.addView(text(s(R.string.ui_elige_como_se_muestra_memepulse),13,muted,false));gap(appearance,12);
         boolean stacked=LayoutMetrics.stackSegments(pageWidthDp(),getResources().getConfiguration().fontScale);
         LinearLayout modes=stacked?col():row();modes.setBackground(shape(subtle,12,0));pad(modes,3,3);
-        String[] names={"Sistema","Claro","Oscuro"};String[] keys={Appearance.SYSTEM,Appearance.LIGHT,Appearance.DARK};
+        String[] names={s(R.string.ui_sistema),s(R.string.ui_claro),s(R.string.ui_oscuro)};String[] keys={Appearance.SYSTEM,Appearance.LIGHT,Appearance.DARK};
         for(int i=0;i<keys.length;i++){
             final String key=keys[i];boolean selected=key.equals(themeMode);
             Button b=button(names[i],SECONDARY,()->setThemeMode(key));
             b.setTextColor(selected?accentInk:muted);b.setBackground(ripple(selected?accent:Color.TRANSPARENT,10,0));
-            b.setSelected(selected);b.setContentDescription(names[i]+(selected?", seleccionado":""));
+            b.setSelected(selected);b.setContentDescription(names[i]+(selected?s(R.string.ui_seleccionado):""));
             modes.addView(b,stacked?new LinearLayout.LayoutParams(-1,-2):new LinearLayout.LayoutParams(0,-2,1));
         }
         appearance.addView(modes);gap(appearance,LG);divider(appearance);gap(appearance,LG);
-        appearance.addView(text("Color de acento",16,ink,true));gap(appearance,4);
-        appearance.addView(text(Appearance.accent(accentId).label,13,muted,false));gap(appearance,12);
+        appearance.addView(text(s(R.string.ui_color_de_acento),16,ink,true));gap(appearance,4);
+        appearance.addView(text(LocaleSettings.accentLabel(this,Appearance.accent(accentId)),13,muted,false));gap(appearance,12);
         int columns=getResources().getConfiguration().screenWidthDp<360||getResources().getConfiguration().fontScale>1.25f?2:4;
         for(int start=0;start<Appearance.ACCENTS.length;start+=columns){
             LinearLayout swatches=row();
@@ -387,29 +391,29 @@ public final class MainActivity extends Activity {
             appearance.addView(swatches);if(start+columns<Appearance.ACCENTS.length)gap(appearance,XS);
         }
         gap(appearance,LG);divider(appearance);gap(appearance,SM);
-        appearance.addView(toggleRow("Reducir movimiento","Limita las transiciones de la interfaz.",reduceMotion,checked->{
+        appearance.addView(toggleRow(s(R.string.ui_reducir_movimiento),s(R.string.ui_limita_las_transiciones_de_la_interfaz),reduceMotion,checked->{
             reduceMotion=checked;prefs.edit().putBoolean("reduce_motion",checked).apply();render(true);
         }));
-        gap(body,XL);body.addView(text("Reproducción",17,ink,true));gap(body,SM);
+        gap(body,XL);body.addView(text(s(R.string.ui_reproduccion),17,ink,true));gap(body,SM);
         LinearLayout playerPrefs=col();card(body,playerPrefs);
-        playerPrefs.addView(toggleRow("Audio automático","Reproduce el sonido al abrir un sticker.",autoSound,checked->{
+        playerPrefs.addView(toggleRow(s(R.string.ui_audio_automatico),s(R.string.ui_reproduce_el_sonido_al_abrir_un_sticker),autoSound,checked->{
             autoSound=checked;prefs.edit().putBoolean("auto_sound",checked).apply();
         }));
-        gap(body,XL);body.addView(text("Catálogo",17,ink,true));gap(body,SM);
+        gap(body,XL);body.addView(text(s(R.string.ui_catalogo),17,ink,true));gap(body,SM);
         LinearLayout syncPrefs=col();card(body,syncPrefs);
-        syncPrefs.addView(toggleRow("Sincronización automática","Comprueba nuevos stickers al abrir la app.",autoSync,checked->{
+        syncPrefs.addView(toggleRow(s(R.string.ui_sincronizacion_automatica),s(R.string.ui_comprueba_nuevos_stickers_al_abrir_la_app),autoSync,checked->{
             autoSync=checked;prefs.edit().putBoolean("auto_sync",checked).apply();if(checked)syncCatalogue(false);
         }));gap(syncPrefs,MD);divider(syncPrefs);gap(syncPrefs,MD);
         settingsCatalog=text(catalogStatus(),14,muted,false);settingsCatalog.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);syncPrefs.addView(settingsCatalog);gap(syncPrefs,SM);
-        settingsSync=button(syncing?"Sincronizando…":"Sincronizar ahora",SECONDARY,()->syncCatalogue(true));settingsSync.setEnabled(!syncing);addButton(syncPrefs,settingsSync);gap(syncPrefs,SM);
-        syncPrefs.addView(settingsRow("Repositorio de stickers",GitHubCatalog.REPO,this::openRepository));
-        gap(body,XL);body.addView(text("Información",17,ink,true));gap(body,SM);
+        settingsSync=button(syncing?s(R.string.ui_sincronizando):s(R.string.ui_sincronizar_ahora),SECONDARY,()->syncCatalogue(true));settingsSync.setEnabled(!syncing);addButton(syncPrefs,settingsSync);gap(syncPrefs,SM);
+        syncPrefs.addView(settingsRow(s(R.string.ui_repositorio_de_stickers),GitHubCatalog.REPO,this::openRepository));
+        gap(body,XL);body.addView(text(s(R.string.ui_informacion),17,ink,true));gap(body,SM);
         LinearLayout info=col();card(body,info);
-        info.addView(settingsRow("Ayuda","Cómo añadir, gestionar y reproducir stickers",this::help));gap(info,6);divider(info);gap(info,6);
-        info.addView(settingsRow("Crear paquetes","Guía para contribuir al catálogo",()->openLink(GitHubCatalog.GUIDE)));gap(info,6);divider(info);gap(info,6);
-        info.addView(settingsRow("Privacidad","Datos y permisos de MemePulse",()->openLink(GitHubCatalog.PRIVACY)));gap(info,6);divider(info);gap(info,6);
-        info.addView(settingsRow("Acerca de MemePulse","Versión 7.0",this::about));gap(info,6);divider(info);gap(info,6);
-        info.addView(settingsRow("Restablecer ajustes","Vuelve a los valores predeterminados",this::resetSettings));
+        info.addView(settingsRow(s(R.string.ui_ayuda),s(R.string.ui_como_anadir_gestionar_y_reproducir_stickers),this::help));gap(info,6);divider(info);gap(info,6);
+        info.addView(settingsRow(s(R.string.ui_crear_paquetes),s(R.string.ui_guia_para_contribuir_al_catalogo),()->openLink(GitHubCatalog.GUIDE)));gap(info,6);divider(info);gap(info,6);
+        info.addView(settingsRow(s(R.string.ui_privacidad),s(R.string.ui_datos_y_permisos_de_memepulse),()->openLink(GitHubCatalog.PRIVACY)));gap(info,6);divider(info);gap(info,6);
+        info.addView(settingsRow(s(R.string.ui_acerca_de_memepulse),s(R.string.ui_version),this::about));gap(info,6);divider(info);gap(info,6);
+        info.addView(settingsRow(s(R.string.ui_restablecer_ajustes),s(R.string.ui_vuelve_a_los_valores_predeterminados),this::resetSettings));
         gap(body,12);
     }
     private LinearLayout toggleRow(String title,String subtitle,boolean checked,java.util.function.Consumer<Boolean> change){
@@ -432,19 +436,24 @@ public final class MainActivity extends Activity {
     private LinearLayout swatch(Appearance.Accent a){
         boolean selected=a.id.equals(accentId);
         LinearLayout item=col();item.setGravity(Gravity.CENTER);pad(item,2,7);
-        item.setBackground(ripple(selected?subtle:Color.TRANSPARENT,11,selected?accent:0));
+        item.setBackground(ripple(selected?subtle:Color.TRANSPARENT,11,selected?accentForeground:0));
         item.setClickable(true);item.setFocusable(true);item.setSelected(selected);
-        item.setContentDescription(a.label+(selected?", color seleccionado":", seleccionar color"));
-        FrameLayout ring=new FrameLayout(this);ring.setBackground(shape(selected?a.color(dark):Color.TRANSPARENT,26,0));pad(ring,3,3);
-        TextView circle=text(selected?"✓":"",18,Appearance.accentInk(dark),true);circle.setGravity(Gravity.CENTER);circle.setBackground(shape(a.color(dark),24,selected?surface:0));
+        item.setContentDescription(LocaleSettings.accentLabel(this,a)+(selected?s(R.string.ui_color_seleccionado):s(R.string.ui_seleccionar_color)));
+        FrameLayout ring=new FrameLayout(this);ring.setBackground(shape(selected?a.color(dark):Color.TRANSPARENT,26,selected?accentForeground:0));pad(ring,3,3);
+        ImageView circle=new ImageView(this);circle.setScaleType(ImageView.ScaleType.CENTER);if(selected)circle.setImageDrawable(new FaIcon(this,FaIcon.CHECK,Appearance.accentInk(dark),dp(18)));circle.setBackground(shape(a.color(dark),24,selected?surface:0));
         ring.addView(circle,new FrameLayout.LayoutParams(-1,-1));item.addView(ring,new LinearLayout.LayoutParams(dp(44),dp(44)));gap(item,4);
-        TextView name=text(a.label,12,selected?ink:muted,selected);name.setGravity(Gravity.CENTER);item.addView(name,new LinearLayout.LayoutParams(-1,-2));
+        TextView name=text(LocaleSettings.accentLabel(this,a),12,selected?ink:muted,selected);name.setGravity(Gravity.CENTER);item.addView(name,new LinearLayout.LayoutParams(-1,-2));
         item.setOnClickListener(v->setAccent(a.id));Motion.press(item,reduceMotion,.96f);return item;
     }
     private LinearLayout settingsRow(String title,String subtitle,Runnable action){
         LinearLayout r=row();r.setBackground(ripple(Color.TRANSPARENT,10,0));pad(r,XS,SM);r.setMinimumHeight(dp(54));r.setFocusable(true);r.setClickable(true);
         LinearLayout labels=col();labels.addView(text(title,16,ink,true));gap(labels,2);labels.addView(text(subtitle,13,muted,false));r.addView(labels,new LinearLayout.LayoutParams(0,-2,1));hgap(r,10);
-        TextView chevron=text("›",24,muted,false);r.addView(chevron,new LinearLayout.LayoutParams(-2,-2));r.setContentDescription(title+", "+subtitle);r.setOnClickListener(v->action.run());Motion.press(r,reduceMotion,.99f);return r;
+        ImageView chevron=new ImageView(this);chevron.setScaleType(ImageView.ScaleType.CENTER);chevron.setImageDrawable(new FaIcon(this,FaIcon.CHEVRON_RIGHT,muted,dp(13),getResources().getConfiguration().getLayoutDirection()==View.LAYOUT_DIRECTION_RTL));r.addView(chevron,new LinearLayout.LayoutParams(dp(20),dp(24)));r.setContentDescription(title+", "+subtitle);r.setOnClickListener(v->action.run());Motion.press(r,reduceMotion,.99f);return r;
+    }
+    private void setLanguage(String language){
+        if(LocaleSettings.language(this).equals(language))return;
+        prefs.edit().putString(LocaleSettings.KEY,language).apply();
+        rememberScroll();recreate();
     }
     private void setThemeMode(String mode){
         if(themeMode.equals(mode))return;
@@ -452,19 +461,19 @@ public final class MainActivity extends Activity {
     }
     private void setAccent(String id){
         if(accentId.equals(id))return;
-        accentId=Appearance.accent(id).id;prefs.edit().putString("accent",accentId).apply();palette();render(true,Motion.Change.UPDATE);
+        accentId=Appearance.accent(id).id;prefs.edit().putString("accent",accentId).apply();getTheme().applyStyle(AppearanceTheme.overlay(this,accentId,dark),true);palette();render(true,Motion.Change.UPDATE);
     }
     private void resetSettings(){
-        showAlert(new AlertDialog.Builder(this).setTitle("Restablecer ajustes")
-            .setMessage("Se recuperarán el tema del sistema, el acento azul, las animaciones, la sincronización y el audio automático. Tus paquetes no se modificarán.")
-            .setNegativeButton("Cancelar",null).setPositiveButton("Restablecer",(d,w)->{
+        showAlert(new AlertDialog.Builder(this).setTitle(s(R.string.ui_restablecer_ajustes))
+            .setMessage(s(R.string.ui_se_recuperaran_el_tema_del_sistema_el_acento_azul_las_animaciones_la_sinc))
+            .setNegativeButton(s(R.string.ui_cancelar),null).setPositiveButton(s(R.string.ui_restablecer),(d,w)->{
                 prefs.edit().remove("theme").remove("accent").remove("auto_sound").remove("reduce_motion").remove("auto_sync").apply();rememberScroll();recreate();
             }));
     }
     private void about(){
-        showAlert(new AlertDialog.Builder(this).setTitle("MemePulse 7.0")
-            .setMessage("Paquetes de stickers animados con audio y editor Studio local.\n\nDiseño inspirado en Adwaita de GNOME. MemePulse sincroniza el catálogo público de GitHub y conserva los stickers en el dispositivo para usar sin conexión. Tus preferencias se guardan localmente.")
-            .setPositiveButton("Cerrar",null));
+        showAlert(new AlertDialog.Builder(this).setTitle("MemePulse 7.7")
+            .setMessage(s(R.string.ui_paquetes_de_stickers_animados_con_audio_y_editor_studio_local_diseno_insp))
+            .setPositiveButton(s(R.string.ui_cerrar),null));
     }
     private void configureDialogMotion(Dialog d){
         Window w=d.getWindow();if(w==null)return;
@@ -474,25 +483,25 @@ public final class MainActivity extends Activity {
     private void showAlert(AlertDialog.Builder builder){
         AlertDialog dialog=builder.create();configureDialogMotion(dialog);dialog.show();
         for(int which:new int[]{AlertDialog.BUTTON_POSITIVE,AlertDialog.BUTTON_NEGATIVE,AlertDialog.BUTTON_NEUTRAL}){
-            Button b=dialog.getButton(which);if(b!=null)b.setTextColor(accent);
+            Button b=dialog.getButton(which);if(b!=null)b.setTextColor(accentForeground);
         }
     }
     private void renderHome(LinearLayout body){
         int stickers=0,sounds=0;
         for(PackProvider.Pack p:packs){stickers+=p.stickers.size();sounds+=p.sounds();}
-        body.addView(text("Tus paquetes",28,ink,true));gap(body,SM);
-        body.addView(text(packs.size()+" paquetes · "+stickers+" stickers · "+sounds+" con audio",14,muted,false));gap(body,LG);
+        body.addView(text(s(R.string.ui_tus_paquetes),28,ink,true));gap(body,SM);
+        body.addView(text(packs.size()+s(R.string.ui_paquetes_2)+stickers+s(R.string.ui_stickers)+sounds+s(R.string.ui_con_audio),14,muted,false));gap(body,LG);
         LinearLayout summary=row();summary.setBackground(shape(subtle,12,0));pad(summary,MD,XS);
         homeSummary=text(summaryText(),14,ink,true);homeSummary.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         LinearLayout summaryLabels=col();summaryLabels.addView(homeSummary);gap(summaryLabels,XS);
         homeCatalog=text(catalogStatus(),12,muted,false);homeCatalog.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);summaryLabels.addView(homeCatalog);
         summary.addView(summaryLabels,new LinearLayout.LayoutParams(0,-2,1));
-        homeRefresh=iconButton(SymbolIcon.REFRESH,"Sincronizar catálogo y estado de WhatsApp",this::refreshAll);
+        homeRefresh=iconButton(FaIcon.SYNC,s(R.string.ui_sincronizar_catalogo_y_estado_de_whatsapp),this::refreshAll);
         summary.addView(homeRefresh,new LinearLayout.LayoutParams(dp(TARGET),dp(TARGET)));body.addView(summary);gap(body,LG);
-        addButton(body,button("＋ Studio · Crear stickers",PRIMARY,()->startActivity(new Intent(this,StudioActivity.class))));gap(body,LG);
+        addButton(body,button(s(R.string.ui_studio_crear_stickers),PRIMARY,()->startActivity(new Intent(this,StudioActivity.class))));gap(body,LG);
         boolean stacked=LayoutMetrics.stackSegments(pageWidthDp(),getResources().getConfiguration().fontScale);
         LinearLayout filters=stacked?col():row();filters.setBackground(shape(subtle,13,0));pad(filters,XS,XS);
-        String[] labels={"Todos","Instalados","Sin añadir"};
+        String[] labels={s(R.string.ui_todos),s(R.string.ui_instalados),s(R.string.ui_sin_anadir)};
         for(int i=0;i<labels.length;i++){final int f=i;Button b=button(labels[i],SECONDARY,()->changeFilter(f));
             filterButtons[i]=b;filters.addView(b,stacked?new LinearLayout.LayoutParams(-1,-2):new LinearLayout.LayoutParams(0,-2,1));
         }
@@ -502,7 +511,7 @@ public final class MainActivity extends Activity {
     private void updateFilters(){
         for(int i=0;i<filterButtons.length;i++){Button b=filterButtons[i];if(b==null)continue;boolean selected=filter==i;
             b.setBackground(ripple(selected?surface:Color.TRANSPARENT,10,selected?border:0));
-            b.setTextColor(selected?ink:muted);b.setSelected(selected);b.setContentDescription(b.getText()+(selected?", seleccionado":""));
+            b.setTextColor(selected?ink:muted);b.setSelected(selected);b.setContentDescription(b.getText()+(selected?s(R.string.ui_seleccionado):""));
         }
     }
     private void changeFilter(int f){
@@ -514,26 +523,26 @@ public final class MainActivity extends Activity {
         homeItems.removeAllViews();boolean any=false;
         for(PackProvider.Pack p:packs){if(p.ready()?state(p).matches(filter):filter!=1){renderPack(homeItems,p);gap(homeItems,MD);any=true;}}
         if(!any){
-            LinearLayout empty=col();card(homeItems,empty);empty.addView(text(refreshing?"Comprobando paquetes…":filter==1?"No hay paquetes instalados confirmados":"No hay paquetes sin añadir confirmados",17,ink,true));gap(empty,SM);
-            empty.addView(text("Puedes revisar todos los paquetes o actualizar el estado.",14,muted,false));gap(empty,MD);
-            addButton(empty,button("Ver todos",SECONDARY,()->changeFilter(0)));
+            LinearLayout empty=col();card(homeItems,empty);empty.addView(text(refreshing?s(R.string.ui_comprobando_paquetes):filter==1?s(R.string.ui_no_hay_paquetes_instalados_confirmados):s(R.string.ui_no_hay_paquetes_sin_anadir_confirmados),17,ink,true));gap(empty,SM);
+            empty.addView(text(s(R.string.ui_puedes_revisar_todos_los_paquetes_o_actualizar_el_estado),14,muted,false));gap(empty,MD);
+            addButton(empty,button(s(R.string.ui_ver_todos),SECONDARY,()->changeFilter(0)));
         }
-        gap(homeItems,SM);homeItems.addView(text("Toca un sticker para reproducirlo.",13,muted,false));
+        gap(homeItems,SM);homeItems.addView(text(s(R.string.ui_toca_un_sticker_para_reproducirlo),13,muted,false));
     }
     private void renderPack(LinearLayout parent,PackProvider.Pack p){
         LinearLayout c=col();card(parent,c);
         packHeader(c,p);gap(c,12);
         int columns=LayoutMetrics.previewColumns(pageWidthDp());
         thumbnails(c,p,Math.min(columns,p.stickers.size()),columns,false);
-        gap(c,SM);LinearLayout bottom=row();TextView info=text(p.stickers.size()+(p.stickers.size()==1?" sticker":" stickers")+" · "+p.sounds()+" con audio",13,muted,false);
+        gap(c,SM);LinearLayout bottom=row();TextView info=text(p.stickers.size()+(p.stickers.size()==1?s(R.string.ui_sticker):s(R.string.ui_stickers_2))+" · "+p.sounds()+s(R.string.ui_con_audio),13,muted,false);
         bottom.addView(info,new LinearLayout.LayoutParams(0,-2,1));
-        Button all=button(p.stickers.size()==1?"Ver sticker ›":"Ver todos ›",FLAT,()->goDetail(p));bottom.addView(all,new LinearLayout.LayoutParams(-2,-2));c.addView(bottom);
+        Button all=button(p.stickers.size()==1?s(R.string.ui_ver_sticker):s(R.string.ui_ver_todos_2),FLAT,()->goDetail(p));bottom.addView(all,new LinearLayout.LayoutParams(-2,-2));c.addView(bottom);
         gap(c,XS);addButton(c,mainAction(p));
     }
     private void packHeader(LinearLayout c,PackProvider.Pack p){
         LinearLayout r=row();ImageView tray=new ImageView(this);tray.setScaleType(ImageView.ScaleType.FIT_CENTER);tray.setBackground(shape(subtle,12,0));pad(tray,4,4);
         loadThumb(tray,p.id+"/"+p.tray);tray.setContentDescription(null);r.addView(tray,new LinearLayout.LayoutParams(dp(56),dp(56)));hgap(r,12);
-        LinearLayout labels=col();labels.addView(text(p.name,18,ink,true));gap(labels,4);placeBadge(labels,p.ready()?stateBadge(state(p)):badge("En preparación",warning,warningBg));
+        LinearLayout labels=col();labels.addView(text(p.name,18,ink,true));gap(labels,4);placeBadge(labels,p.ready()?stateBadge(state(p)):badge(s(R.string.ui_en_preparacion),warning,warningBg));
         r.addView(labels,new LinearLayout.LayoutParams(0,-2,1));c.addView(r);
     }
     private void thumbnails(LinearLayout c,PackProvider.Pack p,int count,int columns,boolean full){
@@ -546,44 +555,44 @@ public final class MainActivity extends Activity {
                 tile.setBackground(ripple(subtle,12,0));tile.setClipToOutline(true);tile.setFocusable(true);
                 PackProvider.Sticker sticker=p.stickers.get(idx);
                 ImageView pic=new ImageView(this);pic.setScaleType(ImageView.ScaleType.FIT_CENTER);pad(pic,XS,XS);loadThumb(pic,p.id+"/"+sticker.image);tile.addView(pic,new FrameLayout.LayoutParams(-1,-1));
-                TextView play=badge(sticker.sound.isEmpty()?"▶":"♪",ink,surface);play.setTextSize(11);pad(play,5,2);
-                FrameLayout.LayoutParams bl=new FrameLayout.LayoutParams(-2,-2,Gravity.BOTTOM|Gravity.END);bl.setMargins(0,0,dp(4),dp(4));tile.addView(play,bl);
+                ImageView play=new ImageView(this);play.setScaleType(ImageView.ScaleType.CENTER);play.setImageDrawable(new FaIcon(this,sticker.sound.isEmpty()?FaIcon.PLAY:FaIcon.MUSIC,ink,dp(11)));play.setBackground(shape(surface,8,0));
+                FrameLayout.LayoutParams bl=new FrameLayout.LayoutParams(dp(22),dp(21),Gravity.BOTTOM|Gravity.END);bl.setMargins(0,0,dp(4),dp(4));tile.addView(play,bl);
                 if(sticker.temporary){
-                    TextView temp=badge("Temporal",ink,surface);temp.setTextSize(10);pad(temp,4,2);
+                    TextView temp=badge(s(R.string.ui_temporal),ink,surface);temp.setTextSize(10);pad(temp,4,2);
                     FrameLayout.LayoutParams tl=new FrameLayout.LayoutParams(-2,-2,Gravity.TOP|Gravity.START);tl.setMargins(dp(4),dp(4),0,0);tile.addView(temp,tl);
                 }
-                tile.setContentDescription("Reproducir sticker "+(idx+1)+(sticker.sound.isEmpty()?", sin audio":", con audio")+(sticker.temporary?", temporal":""));tile.setOnClickListener(v->showPreview(p,idx));Motion.press(tile,reduceMotion,.96f);
+                tile.setContentDescription(s(R.string.ui_reproducir_sticker)+(idx+1)+(sticker.sound.isEmpty()?s(R.string.ui_sin_audio):s(R.string.ui_con_audio_2))+(sticker.temporary?s(R.string.ui_temporal_2):""));tile.setOnClickListener(v->showPreview(p,idx));Motion.press(tile,reduceMotion,.96f);
             }c.addView(r);if(start+columns<count)gap(c,SM);
         }
     }
     private void loadThumb(ImageView v,String path){thumbnails.load(v,path);}
     private void renderDetail(LinearLayout body,PackProvider.Pack p){
         LinearLayout head=col();card(body,head);packHeader(head,p);gap(head,MD);
-        head.addView(text(p.stickers.size()+(p.stickers.size()==1?" sticker animado":" stickers animados")+" · "+p.sounds()+" con audio",14,muted,false));gap(body,XL);
-        body.addView(text("Stickers",22,ink,true));gap(body,XS);body.addView(text("Toca uno para ver la animación y escuchar el audio.",14,muted,false));gap(body,12);
+        head.addView(text(p.stickers.size()+(p.stickers.size()==1?s(R.string.ui_sticker_animado):s(R.string.ui_stickers_animados))+" · "+p.sounds()+s(R.string.ui_con_audio),14,muted,false));gap(body,XL);
+        body.addView(text(s(R.string.ui_stickers_3),22,ink,true));gap(body,XS);body.addView(text(s(R.string.ui_toca_uno_para_ver_la_animacion_y_escuchar_el_audio),14,muted,false));gap(body,12);
         thumbnails(body,p,p.stickers.size(),LayoutMetrics.detailColumns(pageWidthDp()),true);
     }
     private Button mainAction(PackProvider.Pack p){
         if(!p.ready()){
             int missing=3-p.stickers.size();
-            String label=missing>0?"Faltan "+missing+(missing==1?" sticker":" stickers"):"Máximo 30 stickers";
+            String label=missing>0?s(R.string.ui_faltan)+missing+(missing==1?s(R.string.ui_sticker):s(R.string.ui_stickers_2)):s(R.string.ui_maximo_30_stickers);
             Button b=button(label,SECONDARY,()->{});b.setEnabled(false);b.setTextColor(muted);return b;
         }
         PackState s=state(p);
         switch(s.action()){
-            case ADD:return button("＋ Añadir a "+WhatsAppBridge.label(s.normal==Status.NOT_ADDED?NORMAL:BUSINESS),PRIMARY,()->openPackDialog(p,s.normal==Status.NOT_ADDED?NORMAL:BUSINESS));
-            case MANAGE:return button(s.added()?"Gestionar paquete":"Añadir o gestionar",s.added()?SECONDARY:PRIMARY,()->{
+            case ADD:return button(s(R.string.ui_anadir_a)+WhatsAppBridge.label(s.normal==Status.NOT_ADDED?NORMAL:BUSINESS),PRIMARY,()->openPackDialog(p,s.normal==Status.NOT_ADDED?NORMAL:BUSINESS));
+            case MANAGE:return button(s.added()?s(R.string.ui_gestionar_paquete):s(R.string.ui_anadir_o_gestionar),s.added()?SECONDARY:PRIMARY,()->{
                 PackState.Target target=state(p).target();
                 if(target==PackState.Target.NORMAL)openPackDialog(p,NORMAL);
                 else if(target==PackState.Target.BUSINESS)openPackDialog(p,BUSINESS);
                 else goManage(p);
             });
-            case INSTALL:return button("Instalar WhatsApp",PRIMARY,()->store(NORMAL));
-            default:Button b=button("Comprobando…",SECONDARY,()->{});b.setEnabled(false);b.setAlpha(.65f);return b;
+            case INSTALL:return button(s(R.string.ui_instalar_whatsapp),PRIMARY,()->store(NORMAL));
+            default:Button b=button(s(R.string.ui_comprobando),SECONDARY,()->{});b.setEnabled(false);b.setAlpha(.65f);return b;
         }
     }
     private void renderManage(LinearLayout body,PackProvider.Pack p){
-        packHeader(body,p);gap(body,8);body.addView(text(p.stickers.size()+(p.stickers.size()==1?" sticker":" stickers")+" · "+p.sounds()+" con audio",14,muted,false));gap(body,20);
+        packHeader(body,p);gap(body,8);body.addView(text(p.stickers.size()+(p.stickers.size()==1?s(R.string.ui_sticker):s(R.string.ui_stickers_2))+" · "+p.sounds()+s(R.string.ui_con_audio),14,muted,false));gap(body,20);
         PackState s=state(p);
         for(String pkg:new String[]{NORMAL,BUSINESS}){
             Status status=NORMAL.equals(pkg)?s.normal:s.business;
@@ -591,32 +600,32 @@ public final class MainActivity extends Activity {
             LinearLayout group=col();card(body,group);
             group.addView(text(WhatsAppBridge.label(pkg),18,ink,true));gap(group,XS);placeBadge(group,statusBadge(status));gap(group,MD);
             if(status==Status.ADDED){
-                addButton(group,button("Gestionar en "+WhatsAppBridge.label(pkg),PRIMARY,()->openPackDialog(p,pkg)));
+                addButton(group,button(s(R.string.ui_gestionar_en)+WhatsAppBridge.label(pkg),PRIMARY,()->openPackDialog(p,pkg)));
             }else if(status==Status.NOT_ADDED||status==Status.UNKNOWN){
-                if(status==Status.UNKNOWN){group.addView(text("No pudimos verificar el estado. WhatsApp mostrará las opciones disponibles.",14,muted,false));gap(group,12);}
-                addButton(group,button((status==Status.UNKNOWN?"Abrir diálogo de ":"Añadir a ")+WhatsAppBridge.label(pkg),PRIMARY,()->openPackDialog(p,pkg)));
-            }else if(status==Status.ABSENT)addButton(group,button("Instalar "+WhatsAppBridge.label(pkg),PRIMARY,()->store(pkg)));
-            else group.addView(text("Consultando el estado del paquete…",14,muted,false));
+                if(status==Status.UNKNOWN){group.addView(text(s(R.string.ui_no_pudimos_verificar_el_estado_whatsapp_mostrara_las_opciones_disponibles),14,muted,false));gap(group,12);}
+                addButton(group,button((status==Status.UNKNOWN?s(R.string.ui_abrir_dialogo_de):s(R.string.ui_anadir_a_2))+WhatsAppBridge.label(pkg),PRIMARY,()->openPackDialog(p,pkg)));
+            }else if(status==Status.ABSENT)addButton(group,button(s(R.string.ui_instalar)+WhatsAppBridge.label(pkg),PRIMARY,()->store(pkg)));
+            else group.addView(text(s(R.string.ui_consultando_el_estado_del_paquete),14,muted,false));
             gap(body,12);
         }
-        manageRefresh=button(refreshing?"Comprobando…":"Comprobar estado",SECONDARY,this::refresh);manageRefresh.setEnabled(!refreshing);addButton(body,manageRefresh);gap(body,MD);
-        body.addView(text("WhatsApp abre su diálogo de gestión para el paquete seleccionado. El estado se comprueba automáticamente al regresar.",13,muted,false));
+        manageRefresh=button(refreshing?s(R.string.ui_comprobando):s(R.string.ui_comprobar_estado),SECONDARY,this::refresh);manageRefresh.setEnabled(!refreshing);addButton(body,manageRefresh);gap(body,MD);
+        body.addView(text(s(R.string.ui_whatsapp_abre_su_dialogo_de_gestion_para_el_paquete_seleccionado_el_estad),13,muted,false));
     }
     private void openWhatsApp(String pkg){
         try{
             Intent i=getPackageManager().getLaunchIntentForPackage(pkg);
             if(i==null)throw new ActivityNotFoundException();
             startActivity(i);
-        }catch(RuntimeException e){showAlert(new AlertDialog.Builder(this).setTitle("No se pudo abrir WhatsApp").setMessage("Comprueba que la aplicación esté instalada y actualizada.").setPositiveButton("Aceptar",null));}
+        }catch(RuntimeException e){showAlert(new AlertDialog.Builder(this).setTitle(s(R.string.ui_no_se_pudo_abrir_whatsapp)).setMessage(s(R.string.ui_comprueba_que_la_aplicacion_este_instalada_y_actualizada)).setPositiveButton(s(R.string.ui_aceptar),null));}
     }
     private void store(String pkg){
         try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("market://details?id="+pkg)));}
-        catch(RuntimeException e){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://play.google.com/store/apps/details?id="+pkg)));}catch(RuntimeException err){Toast.makeText(this,"No se pudo abrir la tienda.",Toast.LENGTH_LONG).show();}}
+        catch(RuntimeException e){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse("https://play.google.com/store/apps/details?id="+pkg)));}catch(RuntimeException err){Toast.makeText(this,s(R.string.ui_no_se_pudo_abrir_la_tienda),Toast.LENGTH_LONG).show();}}
     }
     private void openPackDialog(PackProvider.Pack p,String pkg){
         if(!p.ready())return;
         try{pendingId=p.id;pendingApp=pkg;startActivityForResult(WhatsAppBridge.packDialog(p,pkg),ADD_REQUEST);}
-        catch(RuntimeException e){pendingId=null;pendingApp=null;showAlert(new AlertDialog.Builder(this).setTitle("No se pudo abrir el diálogo").setMessage("Comprueba que "+WhatsAppBridge.label(pkg)+" esté instalado y actualizado. También puedes abrir WhatsApp para gestionar tus stickers.").setNegativeButton("Cerrar",null).setNeutralButton("Abrir WhatsApp",(d,w)->openWhatsApp(pkg)).setPositiveButton("Actualizar WhatsApp",(d,w)->store(pkg)));}
+        catch(RuntimeException e){pendingId=null;pendingApp=null;showAlert(new AlertDialog.Builder(this).setTitle(s(R.string.ui_no_se_pudo_abrir_el_dialogo)).setMessage(s(R.string.ui_comprueba_que)+WhatsAppBridge.label(pkg)+s(R.string.ui_este_instalado_y_actualizado_tambien_puedes_abrir_whatsapp_para_gestionar)).setNegativeButton(s(R.string.ui_cerrar),null).setNeutralButton(s(R.string.ui_abrir_whatsapp),(d,w)->openWhatsApp(pkg)).setPositiveButton(s(R.string.ui_actualizar_whatsapp),(d,w)->store(pkg)));}
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
@@ -624,12 +633,12 @@ public final class MainActivity extends Activity {
         String id=pendingId,pkg=pendingApp;pendingId=null;pendingApp=null;
         if(result==RESULT_OK){
             // Confirmation is not guessed from the activity result: the provider remains the source of truth.
-            Toast.makeText(this,"Confirmación recibida. Comprobando estado…",Toast.LENGTH_SHORT).show();
+            Toast.makeText(this,s(R.string.ui_confirmacion_recibida_comprobando_estado),Toast.LENGTH_SHORT).show();
         }else if(data!=null){
             String error=data.getStringExtra("validation_error");
             if(error!=null&&!error.trim().isEmpty()){
-                AlertDialog.Builder notice=new AlertDialog.Builder(this).setTitle("WhatsApp devolvió un aviso").setMessage(error).setPositiveButton("Cerrar",null);
-                if(pkg!=null)notice.setNeutralButton("Abrir WhatsApp",(d,w)->openWhatsApp(pkg));
+                AlertDialog.Builder notice=new AlertDialog.Builder(this).setTitle(s(R.string.ui_whatsapp_devolvio_un_aviso)).setMessage(error).setPositiveButton(s(R.string.ui_cerrar),null);
+                if(pkg!=null)notice.setNeutralButton(s(R.string.ui_abrir_whatsapp),(d,w)->openWhatsApp(pkg));
                 showAlert(notice);
             }
         }
@@ -637,22 +646,22 @@ public final class MainActivity extends Activity {
         if(id!=null&&pkg!=null)handler.postDelayed(()->{if(started)refresh();},650);
     }
     private void help(){
-        showAlert(new AlertDialog.Builder(this).setTitle("Ayuda")
-          .setMessage("Añade un paquete desde su tarjeta. Si ya está instalado, el botón cambia a Gestionar paquete. Toca cualquier sticker para reproducir su animación y audio. Los paquetes en preparación se pueden previsualizar; necesitan al menos 3 stickers para importarse.\n\nGestionar paquete abre el diálogo original de WhatsApp, que ofrece las acciones disponibles para ese paquete. Los sonidos requieren WhatsApp 2.26.48.10 o posterior.\n\nEl catálogo se sincroniza desde GitHub; los stickers siguen disponibles sin conexión. Si WhatsApp no actualiza un paquete instalado, usa su diálogo de gestión.\n\nPersonaliza el tema, el color de acento, las animaciones, la sincronización y el audio automático desde Ajustes.")
-          .setPositiveButton("Entendido",null));
+        showAlert(new AlertDialog.Builder(this).setTitle(s(R.string.ui_ayuda))
+          .setMessage(s(R.string.ui_anade_un_paquete_desde_su_tarjeta_si_ya_esta_instalado_el_boton_cambia_a))
+          .setPositiveButton(s(R.string.ui_entendido),null));
     }
     private void showPreview(PackProvider.Pack p,int index){
         if(preview!=null)preview.dismiss();
         previewPack=p;previewIndex=index;Dialog dialog=new Dialog(this);preview=dialog;dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         ScrollView scroll=new ScrollView(this);scroll.setVerticalScrollBarEnabled(false);LinearLayout controls=col();pad(controls,LG,LG);scroll.addView(controls);
         LinearLayout titleRow=row();previewTitle=text("",20,ink,true);titleRow.addView(previewTitle,new LinearLayout.LayoutParams(0,-2,1));
-        Button close=button("Cerrar",SECONDARY,dialog::dismiss);titleRow.addView(close,new LinearLayout.LayoutParams(-2,-2));controls.addView(titleRow);gap(controls,MD);
+        Button close=button(s(R.string.ui_cerrar),SECONDARY,dialog::dismiss);titleRow.addView(close,new LinearLayout.LayoutParams(-2,-2));controls.addView(titleRow);gap(controls,MD);
         previewImage=new ImageView(this);previewImage.setScaleType(ImageView.ScaleType.FIT_CENTER);previewImage.setBackground(shape(subtle,16,0));
         int size=dp(Math.max(132,Math.min(300,Math.min(pageWidthDp()-80,getResources().getConfiguration().screenHeightDp-210))));
         LinearLayout.LayoutParams ilp=new LinearLayout.LayoutParams(size,size);ilp.gravity=Gravity.CENTER_HORIZONTAL;controls.addView(previewImage,ilp);gap(controls,MD);
         previewInfo=text("",14,muted,false);previewInfo.setGravity(Gravity.CENTER);controls.addView(previewInfo);gap(controls,12);
-        replay=button("Reproducir de nuevo",PRIMARY,()->playPreview(true));addButton(controls,replay);gap(controls,8);
-        LinearLayout nav=row();previous=button("‹ Anterior",SECONDARY,()->movePreview(-1));next=button("Siguiente ›",SECONDARY,()->movePreview(1));
+        replay=button(s(R.string.ui_reproducir_de_nuevo),PRIMARY,()->playPreview(true));addButton(controls,replay);gap(controls,8);
+        LinearLayout nav=row();previous=button(s(R.string.ui_anterior),SECONDARY,()->movePreview(-1));next=button(s(R.string.ui_siguiente),SECONDARY,()->movePreview(1));
         nav.addView(previous,new LinearLayout.LayoutParams(0,-2,1));hgap(nav,8);nav.addView(next,new LinearLayout.LayoutParams(0,-2,1));controls.addView(nav);
         dialog.setContentView(scroll);
         configureDialogMotion(dialog);
@@ -669,12 +678,12 @@ public final class MainActivity extends Activity {
         if(previewPack==null||previewImage==null)return;
         stopMedia();int generation=++playGeneration;
         PackProvider.Sticker s=previewPack.stickers.get(previewIndex);String base=previewPack.id+"/";
-        previewTitle.setText("Sticker "+(previewIndex+1)+" de "+previewPack.stickers.size());
-        previewImage.setContentDescription("Vista previa del sticker "+(previewIndex+1));
+        previewTitle.setText(s(R.string.ui_sticker_2)+(previewIndex+1)+s(R.string.ui_de)+previewPack.stickers.size());
+        previewImage.setContentDescription(s(R.string.ui_vista_previa_del_sticker)+(previewIndex+1));
         final CatalogStore.Snapshot selectedSnapshot=snapshot;
         boolean playSound=!s.sound.isEmpty()&&(autoSound||explicitAudio);
-        previewInfo.setText((s.temporary?"Temporal · ":"")+(s.sound.isEmpty()?"Sin audio":playSound?"Con audio":"Audio disponible · reproducción automática desactivada"));
-        replay.setText(!s.sound.isEmpty()&&!autoSound?"Reproducir con audio":"Reproducir de nuevo");
+        previewInfo.setText((s.temporary?s(R.string.ui_temporal_3):"")+(s.sound.isEmpty()?s(R.string.ui_sin_audio_2):playSound?s(R.string.ui_con_audio_3):s(R.string.ui_audio_disponible_reproduccion_automatica_desactivada)));
+        replay.setText(!s.sound.isEmpty()&&!autoSound?s(R.string.ui_reproducir_con_audio):s(R.string.ui_reproducir_de_nuevo));
         previous.setEnabled(previewIndex>0);previous.setAlpha(previewIndex>0?1:.5f);
         next.setEnabled(previewIndex+1<previewPack.stickers.size());next.setAlpha(previewIndex+1<previewPack.stickers.size()?1:.5f);
         if(previewImage.getDrawable()==null){
@@ -692,7 +701,7 @@ public final class MainActivity extends Activity {
             final Drawable decoded=d;
             handler.post(()->{
                 if(generation!=playGeneration||preview==null||previewImage==null)return;
-                if(decoded==null){previewImage.setImageDrawable(null);previewInfo.setText("No se pudo cargar el sticker.");return;}
+                if(decoded==null){previewImage.setImageDrawable(null);previewInfo.setText(s(R.string.ui_no_se_pudo_cargar_el_sticker));return;}
                 previewImage.setImageDrawable(decoded);if(decoded instanceof Animatable)animation=(Animatable)decoded;
                 if(direction!=0)Motion.previewStep(previewImage,reduceMotion,dp(12)*direction);
                 if(!playSound){if(animation!=null)animation.start();return;}
@@ -723,7 +732,7 @@ public final class MainActivity extends Activity {
     }
     private void playbackError(int generation){
         if(generation!=playGeneration)return;
-        if(previewInfo!=null)previewInfo.setText("No se pudo reproducir el audio.");
+        if(previewInfo!=null)previewInfo.setText(s(R.string.ui_no_se_pudo_reproducir_el_audio));
         if(player!=null){try{player.release();}catch(Exception ignored){}player=null;}
         if(animation!=null)animation.start();
     }

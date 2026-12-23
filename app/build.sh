@@ -8,10 +8,11 @@ BT="$SDK/build-tools/35.0.0"; JAR="$SDK/platforms/android-35/android.jar"
 [ -f "$JAR" ] && [ -x "$BT/aapt2" ] && [ -x "$BT/d8" ] || { echo 'Instala platforms;android-35 y build-tools;35.0.0' >&2; exit 1; }
 [ "$#" -le 1 ] && { [ "$#" -eq 0 ] || [ "$1" = "--unsigned" ]; } || { echo 'Uso: bash app/build.sh [--unsigned]' >&2; exit 1; }
 mkdir -p build
-rm -rf build/classes build/dex build/test-classes
-mkdir -p build/classes build/dex build/test-classes
+rm -rf build/classes build/dex build/test-classes build/generated
+mkdir -p build/classes build/dex build/test-classes build/generated
 rm -f build/base.apk build/res.zip build/MemePulse-unsigned.apk build/MemePulse.apk
 python3 tools/prepare_assets.py
+python3 tools/check_localization.py
 compile() {
   if [ -n "${MEMEPULSE_ECJ_JAR:-}" ]; then
     java -jar "$MEMEPULSE_ECJ_JAR" -source 8 -target 8 "$@"
@@ -21,17 +22,17 @@ compile() {
 }
 PKG=src/io/github/nuanki/memepulse
 mapfile -t tests < <(find tests -name '*.java' | sort)
-compile -d build/test-classes "$PKG"/{PackState,Appearance,LayoutMetrics,CatalogRules,MediaChecks,StudioMath,AnimatedWebp}.java "${tests[@]}"
-for t in PackStateTest AppearanceTest LayoutMetricsTest CatalogRulesTest StudioMathTest; do
+compile -d build/test-classes "$PKG"/{PackState,Appearance,LayoutMetrics,CatalogRules,MediaChecks,StudioMath,StudioTimelineMath,StudioEncodingPlan,StudioSizeMath,AnimatedWebp}.java "${tests[@]}"
+for t in PackStateTest AppearanceTest LayoutMetricsTest CatalogRulesTest StudioMathTest StudioTimelineMathTest StudioEncodingPlanTest StudioSizeMathTest; do
   java -cp build/test-classes io.github.nuanki.memepulse."$t"
 done
 java -cp build/test-classes io.github.nuanki.memepulse.MediaChecksTest build/assets
-mapfile -t sources < <(find src -name '*.java' | sort)
+"$BT/aapt2" compile --dir res -o build/res.zip
+"$BT/aapt2" link -o build/base.apk --manifest AndroidManifest.xml -I "$JAR" -A build/assets -0 webp -0 opus -0 png --java build/generated build/res.zip
+mapfile -t sources < <(find src build/generated -name '*.java' | sort)
 compile -classpath "$JAR" -d build/classes "${sources[@]}"
 mapfile -t classes < <(find build/classes -name '*.class' | sort)
 "$BT/d8" --min-api 26 --lib "$JAR" --output build/dex "${classes[@]}"
-"$BT/aapt2" compile --dir res -o build/res.zip
-"$BT/aapt2" link -o build/base.apk --manifest AndroidManifest.xml -I "$JAR" -A build/assets -0 webp -0 opus -0 png build/res.zip
 python3 - <<'PY'
 import zipfile
 with zipfile.ZipFile("build/base.apk","a") as z:

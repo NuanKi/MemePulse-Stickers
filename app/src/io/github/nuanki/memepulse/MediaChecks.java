@@ -17,7 +17,7 @@ final class MediaChecks {
                 long n=le(d,p+4,4),next=p+8+n+(n&1);if(next>d.length||next<=p)throw new IOException("Invalid WebP chunk");
                 if(tag(d,p,"VP8X")){if(n!=10||le(d,p+12,3)+1!=512||le(d,p+15,3)+1!=512)throw new IOException("Invalid canvas");canvas=true;}
                 if(tag(d,p,"ANIM"))anim=true;
-                if(tag(d,p,"ANMF")){if(n<16)throw new IOException("Invalid frame");long ms=le(d,p+20,3);if(ms<8)throw new IOException("Frame too short");frames++;duration+=ms;}
+                if(tag(d,p,"ANMF")){if(n<16)throw new IOException("Invalid frame");long x=le(d,p+8,3)*2,y=le(d,p+11,3)*2,w=le(d,p+14,3)+1,h=le(d,p+17,3)+1;if(x+w>512||y+h>512)throw new IOException("Frame exceeds canvas");long ms=le(d,p+20,3);if(ms<8)throw new IOException("Frame too short");frames++;duration+=ms;}
                 p=(int)next;
             }
             if(!canvas||!anim||frames<2||duration>10000||p!=d.length)throw new IOException("Invalid animation");

@@ -1,5 +1,22 @@
 # Registro de cambios / Changelog
 
+## 7.7 — Studio & UX
+
+**Español**
+- Studio rediseñado: previsualización fija, línea de tiempo desplazable con zoom y miniaturas, forma de onda, controles de fotogramas y reproducción desde un punto de selección.
+- Exportación WebP de 512 × 512 con FPS y calidad manuales o automáticos; el modo automático da prioridad a la fluidez. Estimación de tamaño y comprobación exacta antes de exportar.
+- Iconografía oficial Font Awesome Free 6.7.2, controles centrados y estados de selección coherentes.
+- Ajustes de idioma Español / English para toda la interfaz; ocho colores de acento idénticos en claro y oscuro con contraste legible.
+- Misma firma e identificador; conserva paquetes, proyectos y preferencias existentes.
+
+**English**
+- Redesigned Studio with a zoomable timeline, thumbnails, waveforms, frame controls, and preview start selection.
+- Automatic/manual frame rate and WebP quality, smoothness-first auto mode, size estimation and exact size check before export.
+- Official Font Awesome icons, English/Spanish UI, and one shared accent palette for both themes.
+- Compatible with existing MemePulse 6.0+ installations.
+
+**Validación / Validation:** Compilación, pruebas automatizadas, recursos bilingües y firma verificados. La reproducción multimedia y la apariencia final aún requieren comprobación en Android real. Build, automated tests, bilingual resources and signature verified; final device media/UI validation is pending.
+
 ## 7.0 — Studio
 
 - Editor local de video con línea de tiempo, miniaturas, zoom, recorte de tiempo e imagen, ajuste/relleno, división en proyectos, edición de fotogramas, sustitución del fade, texto, velocidad y audio.
